@@ -5,6 +5,8 @@
   --rule: #dde0e6;
   --accent: #1d3f8f;
   --wash: rgb(29 63 143 / 0.1);
+  --alert: #e0412f;
+  --cyan: #13a8bb;
   --serif: 'Lora Variable', 'Lora', Georgia, 'Times New Roman', serif;
   --rail: 13.5rem;
   --gap: clamp(2rem, 5vw, 4.5rem);
@@ -22,6 +24,8 @@
   --rule: #2b2f38;
   --accent: #8eaaf2;
   --wash: rgb(142 170 242 / 0.14);
+  --alert: #ff6b5a;
+  --cyan: #3fd6e6;
   color-scheme: dark;
 }
 
@@ -96,6 +100,132 @@ a:focus-visible {
   top: 1rem;
 }
 
+/* Logo: top left of the page; on wide screens it stays fixed in the empty margin and returns to the top */
+
+.home-logo {
+  position: absolute;
+  top: 0.7rem;
+  left: 1.25rem;
+  z-index: 20;
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 6px;
+}
+
+.logo-mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.logo-mark .g-a {
+  fill: var(--accent);
+}
+
+.logo-mark .g-r {
+  fill: var(--alert);
+  opacity: 0.85;
+}
+
+.logo-mark .g-c {
+  fill: var(--cyan);
+  opacity: 0.85;
+}
+
+.logo-mark .g-ln {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.75;
+}
+
+.logo-mark .scan {
+  fill: var(--accent);
+  opacity: 0;
+}
+
+/* Hover or focus: rows tear sideways, the colour channels pull apart, static flickers,
+   and a scanline sweeps down. It loops while the pointer stays on the logo. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-logo:is(:hover, :focus-visible) .row-0 { animation: m-tear-a 1.3s steps(1, end) infinite; }
+  .home-logo:is(:hover, :focus-visible) .row-1 { animation: m-tear-b 1.3s steps(1, end) infinite; }
+  .home-logo:is(:hover, :focus-visible) .row-2 { animation: m-tear-c 1.3s steps(1, end) infinite; }
+  .home-logo:is(:hover, :focus-visible) .row-3 { animation: m-tear-a 1.3s steps(1, end) infinite reverse; }
+  .home-logo:is(:hover, :focus-visible) .row-4 { animation: m-tear-b 1.3s steps(1, end) infinite 0.15s; }
+  .home-logo:is(:hover, :focus-visible) .row-5 { animation: m-tear-c 1.3s steps(1, end) infinite reverse; }
+
+  .home-logo:is(:hover, :focus-visible) .row .g-r { animation: m-split-r 0.65s steps(1, end) infinite; }
+  .home-logo:is(:hover, :focus-visible) .row .g-c { animation: m-split-c 0.65s steps(1, end) infinite; }
+  .home-logo:is(:hover, :focus-visible) .noise { animation: m-static 0.4s steps(1, end) infinite; }
+  .home-logo:is(:hover, :focus-visible) .noise-2 { animation-delay: 0.2s; }
+  .home-logo:is(:hover, :focus-visible) .scan { animation: m-scan 1.3s linear infinite; }
+}
+
+@keyframes m-tear-a {
+  0%, 100% { transform: none; }
+  8% { transform: translate(5px, 0); }
+  16% { transform: translate(-2px, 0); }
+  24% { transform: none; }
+  58% { transform: translate(-6px, 0); }
+  66% { transform: none; }
+}
+
+@keyframes m-tear-b {
+  0%, 100% { transform: none; }
+  30% { transform: translate(-4px, 0); }
+  38% { transform: translate(7px, 0); }
+  46% { transform: none; }
+  80% { transform: translate(3px, 0); }
+  86% { transform: none; }
+}
+
+@keyframes m-tear-c {
+  0%, 100% { transform: none; }
+  12% { transform: translate(-3px, 0); }
+  20% { transform: none; }
+  50% { transform: translate(8px, 0); }
+  56% { transform: translate(-3px, 0); }
+  62% { transform: none; }
+}
+
+@keyframes m-split-r {
+  0%, 100% { transform: translate(-1px, 0); }
+  20% { transform: translate(-5px, 0); }
+  45% { transform: translate(-2px, 1px); }
+  70% { transform: translate(-6px, -1px); }
+}
+
+@keyframes m-split-c {
+  0%, 100% { transform: translate(1px, 0); }
+  20% { transform: translate(5px, 0); }
+  45% { transform: translate(2px, -1px); }
+  70% { transform: translate(6px, 1px); }
+}
+
+@keyframes m-static {
+  0%, 100% { opacity: 1; }
+  25% { opacity: 0; }
+  50% { opacity: 1; transform: translate(-2px, 0); }
+  75% { opacity: 0.4; transform: translate(2px, 0); }
+}
+
+@keyframes m-scan {
+  0% { opacity: 0.22; transform: translate(0, -3px); }
+  85% { opacity: 0.22; transform: translate(0, 52px); }
+  100% { opacity: 0; transform: translate(0, 60px); }
+}
+
+@media (min-width: 70rem) {
+  .home-logo {
+    position: fixed;
+    top: 1.4rem;
+    left: 1.6rem;
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+}
+
 .page {
   max-width: 64rem;
   margin: 0 auto;
@@ -116,7 +246,7 @@ a:focus-visible {
     'links'
     'toc'
     'toggle';
-  padding: 2.5rem 0 0;
+  padding: 3.8rem 0 0;
 }
 
 .aside {
@@ -949,5 +1079,18 @@ details[open] summary {
     content: ' (' attr(href) ')';
     font-size: 0.8em;
     color: var(--muted);
+  }
+}
+
+/* Mid widths: the logo scrolls with the page, so leave room for it above the masthead */
+@media (min-width: 52rem) and (max-width: 69.99rem) {
+  .masthead {
+    padding-top: 3.7rem;
+  }
+}
+
+@media print {
+  .home-logo {
+    display: none;
   }
 }
