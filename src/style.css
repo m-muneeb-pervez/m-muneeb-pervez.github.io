@@ -104,8 +104,8 @@ a:focus-visible {
 
 .home-logo {
   position: absolute;
-  top: 0.7rem;
-  left: 1.25rem;
+  top: 2.5rem;
+  right: 1.25rem;
   z-index: 20;
   display: block;
   width: 2.5rem;
@@ -220,6 +220,7 @@ a:focus-visible {
   .home-logo {
     position: fixed;
     top: 1.4rem;
+    right: auto;
     left: 1.6rem;
     width: 3.4rem;
     height: 3.4rem;
@@ -246,7 +247,7 @@ a:focus-visible {
     'links'
     'toc'
     'toggle';
-  padding: 3.8rem 0 0;
+  padding: 2.5rem 0 0;
 }
 
 .aside {
@@ -1086,6 +1087,12 @@ details[open] summary {
 @media (min-width: 52rem) and (max-width: 69.99rem) {
   .masthead {
     padding-top: 3.7rem;
+  }
+
+  .home-logo {
+    top: 0.7rem;
+    right: auto;
+    left: 1.25rem;
   }
 }
 
