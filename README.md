@@ -42,12 +42,15 @@ The build uses relative paths, so `dist/` also works on any other static host, a
 
 The paper figures in the Publications section are SVGs. Each one exists twice in `public/`, as `NAME-light.svg` and `NAME-dark.svg`, painted on the exact page background so it blends in. The page shows one or the other depending on the dark-mode toggle (an image cannot read the page's theme, so two files are needed).
 
-Run `python3 figures/build_figures.py` to regenerate all six. The script holds the palette (mirroring `src/style.css`) and draws every figure:
+Each figure is a short animation that explains its paper in three acts, left to right, and then settles into a gentle loop. The animation lives inside the SVG itself (CSS keyframes, plus SMIL for the dots that travel along lines), so the files still work as plain `<img>` sources. Every element's resting style is its final state, so a print, an old viewer, or a visitor who asks for reduced motion sees the complete, still figure. `src/main.js` plays a figure again from the start each time it scrolls into view.
 
-- `www-overview.svg`: the Web Conference study as one picture (who and what was studied, the two interventions, how they were tested, findings), drawn at the size it is shown (720 px wide).
-- `icwsm-pipeline.svg`: the ICWSM detection pipeline.
-- `safemas-overview.svg`: the whole safeMAS paper as one picture. If the paper's numbers change, edit them in `safemas()` in the script.
+Run `python3 figures/build_figures.py` to regenerate all eight files. The script holds the palette (mirroring `src/style.css`), the shared motion style, and one function per figure:
 
-All three are drawn at 720 px wide, with text of at least 14 px. On phones each figure scrolls sideways inside its own box (`.fig-scroll` in `src/style.css`) instead of shrinking, and tapping it opens the full-size image.
+- `www-overview.svg`: the Web Conference study (apps ask for too much, people can't tell, Urdu audio helps). Edit `www()`.
+- `icwsm-pipeline.svg`: the ICWSM detector (a misleading thumbnail, three signals in one prompt, an LLM's verdict). Edit `icwsm()`.
+- `safemas-overview.svg`: safeMAS (tools split across a team, one tampered message, same exposure). Edit `safemas()`.
+- `aio-overview.svg`: the AI Overviews study (the searches, how the answer pushes results down, who loses space). Edit `aio()`.
+
+If a paper's numbers change, edit them in its function and run the script again. All four are drawn at 720 px wide, with text of at least 14 px. On phones each figure scrolls sideways inside its own box (`.fig-scroll` in `src/style.css`) instead of shrinking, and tapping it opens the full-size image.
 
 If the site colors change, update the palette in the script and run it again.

@@ -34,3 +34,45 @@ window.addEventListener('beforeprint', () => {
     d.open = true
   })
 })
+
+// The paper figures are short animations (see figures/build_figures.py). An image plays once,
+// when it loads, so play each figure again from the start whenever it comes into view.
+// Visitors who ask for reduced motion keep the still, finished figure.
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+const figureText = new Map()
+
+async function replayFigure(img) {
+  const file = img.dataset.file || (img.dataset.file = img.getAttribute('src'))
+  try {
+    if (!figureText.has(file)) {
+      figureText.set(
+        file,
+        fetch(file).then((r) => {
+          if (!r.ok) throw new Error(String(r.status))
+          return r.text()
+        }),
+      )
+    }
+    const text = await figureText.get(file)
+    const url = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' }))
+    const previous = img.dataset.blob
+    img.addEventListener('load', () => previous && URL.revokeObjectURL(previous), { once: true })
+    img.dataset.blob = url
+    img.src = url
+  } catch {
+    // If the file can't be fetched, the figure simply stays as it is.
+    figureText.delete(file)
+  }
+}
+
+if ('IntersectionObserver' in window) {
+  const watcher = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && !reduceMotion.matches) replayFigure(entry.target)
+      }
+    },
+    { threshold: 0.35 },
+  )
+  document.querySelectorAll('.figure img').forEach((img) => watcher.observe(img))
+}
