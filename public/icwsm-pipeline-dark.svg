@@ -1,53 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" width="720" height="316" font-family="Arial, Helvetica, Arimo, sans-serif">
-<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c8cdd6"/></marker><marker id="b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8eaaf2"/></marker></defs>
-<rect width="720" height="316" fill="#0f1115"/>
-<rect x="6" y="122" width="108" height="68" rx="6" fill="#0f1115" stroke="#c8cdd6" stroke-width="1.6"/>
-<text x="60" y="153" font-size="14.5" font-weight="700" fill="#e9ebef" text-anchor="middle">2,843 videos</text>
-<text x="60" y="174" font-size="14" font-weight="400" fill="#a0a7b3" text-anchor="middle">8 countries</text>
-<text x="138" y="40" font-size="14" font-weight="700" fill="#a0a7b3" text-anchor="start">Three signals per video</text>
-<rect x="138" y="58.0" width="136" height="52" rx="6" fill="#0f1115" stroke="#c8cdd6" stroke-width="1.6"/>
-<g transform="translate(147,73)" fill="none" stroke="#c8cdd6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect width="30" height="22" rx="2.5"/><circle cx="9" cy="7.5" r="2.6"/><path d="M3,19 L11,11.5 L16,16 L20,12.5 L27,19"/></g>
-<text x="184" y="89" font-size="14.5" font-weight="700" fill="#e9ebef" text-anchor="start">Thumbnail</text>
-<rect x="138" y="130.0" width="136" height="52" rx="6" fill="#0f1115" stroke="#c8cdd6" stroke-width="1.6"/>
-<g transform="translate(147,145)" fill="none" stroke="#c8cdd6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect width="30" height="22" rx="2.5"/><path d="M6,12 H24 M6,17 H17"/></g>
-<text x="184" y="161" font-size="14.5" font-weight="700" fill="#e9ebef" text-anchor="start">Subtitles</text>
-<rect x="138" y="202.0" width="136" height="52" rx="6" fill="#0f1115" stroke="#c8cdd6" stroke-width="1.6"/>
-<g transform="translate(147,217)" fill="none" stroke="#c8cdd6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4,0 H20 L26,6 V22 H4 Z"/><path d="M20,0 V6 H26"/><path d="M9,11 H21 M9,15.5 H21 M9,20 H16" stroke-width="1.4"/></g>
-<text x="184" y="226" font-size="14.5" font-weight="700" fill="#e9ebef" text-anchor="start">Video</text>
-<text x="184" y="243" font-size="14.5" font-weight="700" fill="#e9ebef" text-anchor="start">description</text>
-<path d="M114,156 L126,156" fill="none" stroke="#c8cdd6" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M126,84 L126,228" fill="none" stroke="#c8cdd6" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M126,84 L136,84" fill="none" stroke="#c8cdd6" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M126,156 L136,156" fill="none" stroke="#c8cdd6" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M126,228 L136,228" fill="none" stroke="#c8cdd6" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M274,84 L286,84" fill="none" stroke="#c8cdd6" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M274,156 L286,156" fill="none" stroke="#c8cdd6" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M274,228 L286,228" fill="none" stroke="#c8cdd6" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M286,84 L286,228" fill="none" stroke="#c8cdd6" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M286,156 L296,156" fill="none" stroke="#c8cdd6" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="298" y="58" width="150" height="186" rx="6" fill="#0f1115" stroke="#c8cdd6" stroke-width="1.6"/>
-<text x="312" y="86" font-size="17" font-weight="700" fill="#e9ebef" text-anchor="start">Prompt</text>
-<rect x="305" y="102" width="136" height="36" rx="18" fill="#0f1115" stroke="#444955" stroke-width="1.4"/>
-<text x="373.0" y="125" font-size="14" font-weight="700" fill="#e9ebef" text-anchor="middle">Zero-shot</text>
-<rect x="305" y="146" width="136" height="36" rx="18" fill="#0f1115" stroke="#444955" stroke-width="1.4"/>
-<text x="373.0" y="169" font-size="14" font-weight="700" fill="#e9ebef" text-anchor="middle">Fixed few-shot</text>
-<rect x="305" y="190" width="136" height="36" rx="18" fill="#283041" stroke="#8eaaf2" stroke-width="1.8"/>
-<text x="373.0" y="213" font-size="14" font-weight="700" fill="#8eaaf2" text-anchor="middle">Dynamic few-shot</text>
-<rect x="298" y="276" width="150" height="34" rx="6" fill="#0f1115" stroke="#444955" stroke-width="1.4"/>
-<text x="373.0" y="298" font-size="14.5" font-weight="700" fill="#e9ebef" text-anchor="middle">Example bank</text>
-<path d="M320,274 L320,247" fill="none" stroke="#8eaaf2" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#b)"/>
-<text x="332" y="266" font-size="14" font-weight="400" fill="#8eaaf2" text-anchor="start">2 similar examples</text>
-<path d="M448,156 L470,156" fill="none" stroke="#c8cdd6" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="472" y="110" width="100" height="92" rx="6" fill="#0f1115" stroke="#c8cdd6" stroke-width="1.6"/>
-<text x="522" y="148" font-size="20" font-weight="700" fill="#e9ebef" text-anchor="middle">LLM</text>
-<text x="522" y="170" font-size="14" font-weight="400" fill="#a0a7b3" text-anchor="middle">4 proprietary</text>
-<text x="522" y="188" font-size="14" font-weight="400" fill="#a0a7b3" text-anchor="middle">2 open-weight</text>
-<path d="M572,156 L584,156" fill="none" stroke="#c8cdd6" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M584,126 L584,186" fill="none" stroke="#c8cdd6" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M584,126 L594,126" fill="none" stroke="#c8cdd6" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M584,186 L594,186" fill="none" stroke="#c8cdd6" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="596" y="106" width="118" height="40" rx="20" fill="#283041" stroke="#8eaaf2" stroke-width="1.8"/>
-<text x="655" y="131" font-size="14.5" font-weight="700" fill="#8eaaf2" text-anchor="middle">Misleading</text>
-<rect x="596" y="166" width="118" height="40" rx="20" fill="#0f1115" stroke="#c8cdd6" stroke-width="1.6"/>
-<text x="655" y="191" font-size="14.5" font-weight="700" fill="#e9ebef" text-anchor="middle">Not misleading</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" font-family="Arial, Helvetica, Arimo, 'Liberation Sans', sans-serif">
+<style>
+.a{transform-box:fill-box;transform-origin:center}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{0%{opacity:0;transform:scale(.45)}60%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes growy{from{transform:scaleY(0)}}
+@keyframes slide{from{opacity:0;transform:translateX(-12px)}}
+@keyframes show{0%{opacity:0}12%{opacity:1}88%{opacity:1}100%{opacity:0}}
+@keyframes wipe{from{opacity:1;transform:scaleX(1)}to{opacity:1;transform:scaleX(0)}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes ring{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes twinkle{0%,72%,100%{transform:scale(1) rotate(0deg)}82%{transform:scale(1.35) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes ex0{0%{opacity:0;transform:translateY(152px) scale(.8)}30%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes ex1{0%{opacity:0;transform:translateY(126px) scale(.8)}30%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes scan{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}85%{opacity:.9}100%{opacity:0;transform:translateY(60px)}}
+@keyframes k3{0%{opacity:0}3.00%{opacity:1}33.75%{opacity:1}37.50%,100%{opacity:0}}
+</style>
+<rect width="720" height="340" fill="#0f1115"/>
+<text x="8" y="22" font-size="16" font-weight="700" fill="#e9ebef" text-anchor="start" class="a" style="animation:rise 0.7s cubic-bezier(.22,.8,.24,1) 0.10s both">A misleading thumbnail</text>
+<path d="M8,31 h26" stroke="#8eaaf2" stroke-width="2.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.6s cubic-bezier(.22,.8,.24,1) 0.40s both"/>
+<defs><clipPath id="icwdth"><rect x="8" y="46" width="180" height="101" rx="6"/></clipPath></defs>
+<g class="a" style="animation:rise 0.8s cubic-bezier(.22,.8,.24,1) 0.30s both"><rect x="8" y="46" width="180" height="101" rx="6" fill="#283041"/></g>
+<g clip-path="url(#icwdth)"><path d="M8,130 C48,108 78,116 108,126 S168,110 188,118 V147 H8 Z" fill="#444955" class="a" style="animation:rise 0.8s cubic-bezier(.22,.8,.24,1) 0.55s both"/></g>
+<g class="a" style="animation:pop 0.55s cubic-bezier(.22,.8,.24,1) 0.80s both"><rect x="44" y="90" width="30" height="26" rx="4" fill="#e9ebef"/><text x="59" y="109" font-size="17" font-weight="700" fill="#0f1115" text-anchor="middle">?</text></g>
+<g transform="rotate(-80 59 103)"><circle cx="59" cy="103" r="27" fill="none" stroke="#ff6b5a" stroke-width="3" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.55s cubic-bezier(.45,0,.25,1) 1.15s both"/></g>
+<path d="M138,96 L114,102 L93,104" fill="none" stroke="#ff6b5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.45s cubic-bezier(.45,0,.25,1) 1.55s both"/>
+<path d="M93.0,104.0 L100.5,98.8 L101.4,107.7 Z" fill="#ff6b5a" class="a" style="animation:pop 0.35s cubic-bezier(.22,.8,.24,1) 1.88s both"/>
+<g transform="rotate(-5 142 68)"><g class="a" style="animation:pop 0.5s cubic-bezier(.22,.8,.24,1) 1.95s both"><rect x="98" y="56" width="86" height="24" rx="3" fill="#ff6b5a"/><text x="141" y="73" font-size="14" font-weight="700" fill="#0f1115" text-anchor="middle">SHOCKING!</text></g></g>
+<g class="a" style="animation:fade 0.5s cubic-bezier(.22,.8,.24,1) 2.10s both"><rect x="148" y="123" width="34" height="18" rx="3" fill="#e9ebef" opacity=".85"/><path d="M161,127.5 l8,4.5 l-8,4.5 z" fill="#0f1115"/></g>
+<g class="a" style="animation:rise 0.6s cubic-bezier(.22,.8,.24,1) 2.25s both"><circle cx="18" cy="167" r="10" fill="#444955"/><rect x="36" y="159" width="148" height="7" rx="3.5" fill="#c8cdd6"/><rect x="36" y="172" width="96" height="7" rx="3.5" fill="#444955"/></g>
+<rect x="5" y="43" width="186" height="107" rx="8" fill="none" stroke="#ff6b5a" stroke-width="2.5" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.7s cubic-bezier(.45,0,.25,1) 8.90s both"/>
+<g class="a" style="animation:pop 0.5s cubic-bezier(.22,.8,.24,1) 9.30s both"><rect x="14" y="117" width="92" height="24" rx="12" fill="#ff6b5a"/><text x="60" y="134" font-size="14" font-weight="700" fill="#0f1115" text-anchor="middle">Misleading</text></g>
+<text x="8" y="200" font-size="15" font-weight="700" fill="#e9ebef" text-anchor="start" class="a" style="animation:fade 0.6s cubic-bezier(.22,.8,.24,1) 2.55s both">2,843 videos</text>
+<text x="8" y="220" font-size="14" fill="#a0a7b3" text-anchor="start" class="a" style="animation:fade 0.6s cubic-bezier(.22,.8,.24,1) 2.62s both">from 8 countries</text>
+<g class="a" style="animation:pop 0.45s cubic-bezier(.22,.8,.24,1) 2.80s both"><rect x="8" y="234" width="36" height="22" rx="11" fill="none" stroke="#444955" stroke-width="1.4"/><text x="26" y="250" font-size="14" fill="#a0a7b3" text-anchor="middle">PK</text></g>
+<g class="a" style="animation:pop 0.45s cubic-bezier(.22,.8,.24,1) 2.87s both"><rect x="52" y="234" width="36" height="22" rx="11" fill="none" stroke="#444955" stroke-width="1.4"/><text x="70" y="250" font-size="14" fill="#a0a7b3" text-anchor="middle">BR</text></g>
+<g class="a" style="animation:pop 0.45s cubic-bezier(.22,.8,.24,1) 2.94s both"><rect x="96" y="234" width="36" height="22" rx="11" fill="none" stroke="#444955" stroke-width="1.4"/><text x="114" y="250" font-size="14" fill="#a0a7b3" text-anchor="middle">ID</text></g>
+<g class="a" style="animation:pop 0.45s cubic-bezier(.22,.8,.24,1) 3.01s both"><rect x="140" y="234" width="36" height="22" rx="11" fill="none" stroke="#444955" stroke-width="1.4"/><text x="158" y="250" font-size="14" fill="#a0a7b3" text-anchor="middle">MX</text></g>
+<g class="a" style="animation:pop 0.45s cubic-bezier(.22,.8,.24,1) 3.08s both"><rect x="8" y="264" width="36" height="22" rx="11" fill="none" stroke="#444955" stroke-width="1.4"/><text x="26" y="280" font-size="14" fill="#a0a7b3" text-anchor="middle">US</text></g>
+<g class="a" style="animation:pop 0.45s cubic-bezier(.22,.8,.24,1) 3.15s both"><rect x="52" y="264" width="36" height="22" rx="11" fill="none" stroke="#444955" stroke-width="1.4"/><text x="70" y="280" font-size="14" fill="#a0a7b3" text-anchor="middle">UK</text></g>
+<g class="a" style="animation:pop 0.45s cubic-bezier(.22,.8,.24,1) 3.22s both"><rect x="96" y="264" width="36" height="22" rx="11" fill="none" stroke="#444955" stroke-width="1.4"/><text x="114" y="280" font-size="14" fill="#a0a7b3" text-anchor="middle">ES</text></g>
+<g class="a" style="animation:pop 0.45s cubic-bezier(.22,.8,.24,1) 3.29s both"><rect x="140" y="264" width="36" height="22" rx="11" fill="none" stroke="#444955" stroke-width="1.4"/><text x="158" y="280" font-size="14" fill="#a0a7b3" text-anchor="middle">IT</text></g>
+<text x="8" y="318" font-size="14" fill="#a0a7b3" text-anchor="start" class="a" style="animation:fade 0.6s cubic-bezier(.22,.8,.24,1) 3.40s both">half misleading, half not</text>
+<path d="M204,8 V332" stroke="#444955" stroke-width="1" class="a" style="transform-origin:50% 0;animation:growy 1.1s cubic-bezier(.45,0,.25,1) 3.20s both"/>
+<text x="218" y="22" font-size="16" font-weight="700" fill="#e9ebef" text-anchor="start" class="a" style="animation:rise 0.7s cubic-bezier(.22,.8,.24,1) 3.50s both">Read three signals</text>
+<path d="M218,31 h26" stroke="#8eaaf2" stroke-width="2.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.6s cubic-bezier(.22,.8,.24,1) 3.80s both"/>
+<g class="a" style="animation:slide 0.6s cubic-bezier(.22,.8,.24,1) 3.80s both"><rect x="218" y="52" width="130" height="36" rx="7" fill="#0f1115" stroke="#c8cdd6" stroke-width="1.5"/></g>
+<g transform="translate(226,60)"><g fill="none" stroke="#c8cdd6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" class="a" style="animation:slide 0.6s cubic-bezier(.22,.8,.24,1) 3.85s both"><rect width="26" height="19" rx="2.5"/><circle cx="8" cy="6.5" r="2.3"/><path d="M3,16.5 L10,10 L14.5,14 L18,11 L24,16.5"/></g></g>
+<text x="260" y="75" font-size="14" font-weight="700" fill="#e9ebef" text-anchor="start" class="a" style="animation:slide 0.6s cubic-bezier(.22,.8,.24,1) 3.88s both">Thumbnail</text>
+<g class="a" style="animation:slide 0.6s cubic-bezier(.22,.8,.24,1) 3.95s both"><rect x="218" y="98" width="130" height="36" rx="7" fill="#0f1115" stroke="#c8cdd6" stroke-width="1.5"/></g>
+<g transform="translate(226,106)"><g fill="none" stroke="#c8cdd6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" class="a" style="animation:slide 0.6s cubic-bezier(.22,.8,.24,1) 4.00s both"><rect width="26" height="19" rx="2.5"/><path d="M5,10.5 H21 M5,14.5 H15"/></g></g>
+<text x="260" y="121" font-size="14" font-weight="700" fill="#e9ebef" text-anchor="start" class="a" style="animation:slide 0.6s cubic-bezier(.22,.8,.24,1) 4.03s both">Subtitles</text>
+<g class="a" style="animation:slide 0.6s cubic-bezier(.22,.8,.24,1) 4.10s both"><rect x="218" y="144" width="130" height="36" rx="7" fill="#0f1115" stroke="#c8cdd6" stroke-width="1.5"/></g>
+<g transform="translate(226,152)"><g fill="none" stroke="#c8cdd6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" class="a" style="animation:slide 0.6s cubic-bezier(.22,.8,.24,1) 4.15s both"><path d="M5,0 H17 L22,5 V20 H5 Z"/><path d="M17,0 V5 H22"/><path d="M9,9.5 H18 M9,13 H18 M9,16.5 H14" stroke-width="1.3"/></g></g>
+<text x="260" y="167" font-size="14" font-weight="700" fill="#e9ebef" text-anchor="start" class="a" style="animation:slide 0.6s cubic-bezier(.22,.8,.24,1) 4.18s both">Description</text>
+<path d="M348,70 H362 V126" fill="none" stroke="#c8cdd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.4s cubic-bezier(.45,0,.25,1) 4.35s both"/>
+<path d="M348,116 H362 V126" fill="none" stroke="#c8cdd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.4s cubic-bezier(.45,0,.25,1) 4.40s both"/>
+<path d="M348,162 H362 V126" fill="none" stroke="#c8cdd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.4s cubic-bezier(.45,0,.25,1) 4.45s both"/>
+<path d="M362,126 L369,126" fill="none" stroke="#c8cdd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.25s cubic-bezier(.45,0,.25,1) 4.70s both"/>
+<path d="M369.0,126.0 L361.0,130.5 L361.0,121.5 Z" fill="#c8cdd6" class="a" style="animation:pop 0.35s cubic-bezier(.22,.8,.24,1) 4.83s both"/>
+<g class="a" style="animation:rise 0.7s cubic-bezier(.22,.8,.24,1) 4.25s both"><rect x="370" y="46" width="130" height="160" rx="9" fill="#0f1115" stroke="#c8cdd6" stroke-width="1.6"/></g>
+<text x="382" y="70" font-size="15" font-weight="700" fill="#e9ebef" text-anchor="start" class="a" style="animation:fade 0.5s cubic-bezier(.22,.8,.24,1) 4.40s both">Prompt</text>
+<g opacity="0" style="animation:show 0.7s linear 4.90s both"><circle r="7.4" fill="#8eaaf2" opacity=".2"/><circle r="3.5" fill="#8eaaf2"/><animateMotion path="M348,70 H362 V126 H397" begin="4.90s" dur="0.7s" fill="freeze" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1"/></g>
+<g class="a" style="animation:pop 0.45s cubic-bezier(.22,.8,.24,1) 5.50s both"><rect x="380" y="82" width="33" height="27" rx="5" fill="#283041"/><g transform="translate(383.5,86)"><g fill="none" stroke="#8eaaf2" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><rect width="26" height="19" rx="2.5"/><circle cx="8" cy="6.5" r="2.3"/><path d="M3,16.5 L10,10 L14.5,14 L18,11 L24,16.5"/></g></g></g>
+<g opacity="0" style="animation:show 0.7s linear 5.02s both"><circle r="7.4" fill="#8eaaf2" opacity=".2"/><circle r="3.5" fill="#8eaaf2"/><animateMotion path="M348,116 H362 V126 H432" begin="5.02s" dur="0.7s" fill="freeze" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1"/></g>
+<g class="a" style="animation:pop 0.45s cubic-bezier(.22,.8,.24,1) 5.62s both"><rect x="415" y="82" width="33" height="27" rx="5" fill="#283041"/><g transform="translate(418.5,86)"><g fill="none" stroke="#8eaaf2" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><rect width="26" height="19" rx="2.5"/><path d="M5,10.5 H21 M5,14.5 H15"/></g></g></g>
+<g opacity="0" style="animation:show 0.7s linear 5.14s both"><circle r="7.4" fill="#8eaaf2" opacity=".2"/><circle r="3.5" fill="#8eaaf2"/><animateMotion path="M348,162 H362 V126 H467" begin="5.14s" dur="0.7s" fill="freeze" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1"/></g>
+<g class="a" style="animation:pop 0.45s cubic-bezier(.22,.8,.24,1) 5.74s both"><rect x="450" y="82" width="33" height="27" rx="5" fill="#283041"/><g transform="translate(453.5,86)"><g fill="none" stroke="#8eaaf2" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M5,0 H17 L22,5 V20 H5 Z"/><path d="M17,0 V5 H22"/><path d="M9,9.5 H18 M9,13 H18 M9,16.5 H14" stroke-width="1.3"/></g></g></g>
+<g class="a" style="animation:rise 0.6s cubic-bezier(.22,.8,.24,1) 6.00s both"><rect x="370" y="272" width="130" height="34" rx="7" fill="#17191d" stroke="#444955" stroke-width="1.4"/></g>
+<text x="435.0" y="294" font-size="14" font-weight="700" fill="#e9ebef" text-anchor="middle" class="a" style="animation:fade 0.5s cubic-bezier(.22,.8,.24,1) 6.10s both">Example bank</text>
+<path d="M474,268 L474,210" fill="none" stroke="#8eaaf2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.4s cubic-bezier(.45,0,.25,1) 6.30s both"/>
+<path d="M474.0,210.0 L478.5,218.0 L469.5,218.0 Z" fill="#8eaaf2" class="a" style="animation:pop 0.35s cubic-bezier(.22,.8,.24,1) 6.58s both"/>
+<text x="464" y="238" font-size="14" fill="#8eaaf2" text-anchor="end" class="a" style="animation:fade 0.5s cubic-bezier(.22,.8,.24,1) 6.45s both">2 similar</text>
+<text x="464" y="256" font-size="14" fill="#8eaaf2" text-anchor="end" class="a" style="animation:fade 0.5s cubic-bezier(.22,.8,.24,1) 6.50s both">examples</text>
+<g class="a" style="animation:ex0 .8s cubic-bezier(.22,.8,.24,1) 6.60s both"><rect x="380" y="120" width="110" height="20" rx="4" fill="#0f1115" stroke="#8eaaf2" stroke-width="1.3"/><rect x="385" y="124" width="18" height="12" rx="2" fill="#283041"/><path d="M409,128 h58 M409,133 h40" stroke="#444955" stroke-width="2.4" stroke-linecap="round"/></g>
+<g class="a" style="animation:ex1 .8s cubic-bezier(.22,.8,.24,1) 6.78s both"><rect x="380" y="146" width="110" height="20" rx="4" fill="#0f1115" stroke="#8eaaf2" stroke-width="1.3"/><rect x="385" y="150" width="18" height="12" rx="2" fill="#283041"/><path d="M409,154 h44 M409,159 h50" stroke="#444955" stroke-width="2.4" stroke-linecap="round"/></g>
+<text x="435.0" y="194" font-size="14" fill="#8eaaf2" text-anchor="middle" class="a" style="animation:fade 0.5s cubic-bezier(.22,.8,.24,1) 7.05s both">dynamic few-shot</text>
+<path d="M512,8 V332" stroke="#444955" stroke-width="1" class="a" style="transform-origin:50% 0;animation:growy 1.1s cubic-bezier(.45,0,.25,1) 6.90s both"/>
+<text x="526" y="22" font-size="16" font-weight="700" fill="#e9ebef" text-anchor="start" class="a" style="animation:rise 0.7s cubic-bezier(.22,.8,.24,1) 7.10s both">An LLM judges it</text>
+<path d="M526,31 h26" stroke="#8eaaf2" stroke-width="2.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.6s cubic-bezier(.22,.8,.24,1) 7.40s both"/>
+<path d="M500,126 L525,126" fill="none" stroke="#c8cdd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.3s cubic-bezier(.45,0,.25,1) 7.35s both"/>
+<path d="M525.0,126.0 L517.0,130.5 L517.0,121.5 Z" fill="#c8cdd6" class="a" style="animation:pop 0.35s cubic-bezier(.22,.8,.24,1) 7.53s both"/>
+<defs><clipPath id="icwdllm"><rect x="528" y="94" width="64" height="64" rx="10"/></clipPath></defs>
+<g class="a" style="animation:pop 0.55s cubic-bezier(.22,.8,.24,1) 7.50s both"><rect x="528" y="94" width="64" height="64" rx="10" fill="#0f1115" stroke="#c8cdd6" stroke-width="1.7"/><text x="560" y="132" font-size="18" font-weight="700" fill="#e9ebef" text-anchor="middle">LLM</text></g>
+<g clip-path="url(#icwdllm)"><rect x="528" y="95" width="64" height="3" fill="#8eaaf2" opacity="0" style="animation:scan .8s cubic-bezier(.45,0,.25,1) 8.0s 2 both"/></g>
+<text x="560" y="182" font-size="14" fill="#a0a7b3" text-anchor="middle" class="a" style="animation:fade 0.5s cubic-bezier(.22,.8,.24,1) 7.70s both">4 proprietary,</text>
+<text x="560" y="200" font-size="14" fill="#a0a7b3" text-anchor="middle" class="a" style="animation:fade 0.5s cubic-bezier(.22,.8,.24,1) 7.78s both">2 open-weight</text>
+<path d="M592,126 H598 V100 H603" fill="none" stroke="#c8cdd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.35s cubic-bezier(.45,0,.25,1) 8.00s both"/>
+<path d="M598,126 V152 H603" fill="none" stroke="#c8cdd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.35s cubic-bezier(.45,0,.25,1) 8.00s both"/>
+<g class="a" style="animation:rise 0.6s cubic-bezier(.22,.8,.24,1) 7.80s both"><rect x="603" y="84" width="114" height="32" rx="16" fill="#0f1115" stroke="#444955" stroke-width="1.5"/><text x="660" y="105" font-size="14" fill="#a0a7b3" text-anchor="middle">Misleading</text></g>
+<g class="a" style="animation:rise 0.6s cubic-bezier(.22,.8,.24,1) 7.90s both"><rect x="603" y="136" width="114" height="32" rx="16" fill="#0f1115" stroke="#444955" stroke-width="1.5"/><text x="660" y="157" font-size="14" fill="#a0a7b3" text-anchor="middle">Not misleading</text></g>
+<g opacity="0" style="animation:show 0.5s linear 8.55s both"><circle r="7.6" fill="#ff6b5a" opacity=".2"/><circle r="3.6" fill="#ff6b5a"/><animateMotion path="M592,126 H598 V100 H630" begin="8.55s" dur="0.5s" fill="freeze" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1"/></g>
+<g class="a" style="animation:pop 0.55s cubic-bezier(.22,.8,.24,1) 8.95s both"><rect x="603" y="84" width="114" height="32" rx="16" fill="#3f2323" stroke="#ff6b5a" stroke-width="2"/><text x="660" y="105" font-size="14" font-weight="700" fill="#ff6b5a" text-anchor="middle">Misleading</text></g>
+<rect x="603" y="84" width="114" height="32" rx="16" fill="none" stroke="#ff6b5a" stroke-width="2" opacity="0" class="a" style="animation:ring 1.1s ease-out 9.30s both,ring 3.0s ease-out 12.50s infinite"/>
+<g opacity="0" style="animation:k3 4.0s linear 11.00s infinite"><circle r="6.7" fill="#8eaaf2" opacity=".2"/><circle r="3.2" fill="#8eaaf2"/><animateMotion path="M500,126 H592 H598 V100 H630" begin="11.00s" dur="4.0s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.3750;1" calcMode="spline" keySplines=".45 0 .25 1;0 0 1 1"/></g>
+<g class="a" style="animation:pop 0.6s cubic-bezier(.22,.8,.24,1) 9.70s both"><text x="526" y="254" font-size="34" font-weight="700" fill="#8eaaf2">93.8%</text></g>
+<text x="526" y="276" font-size="14" fill="#a0a7b3" text-anchor="start" class="a" style="animation:fade 0.6s cubic-bezier(.22,.8,.24,1) 9.90s both">accuracy for the best</text>
+<text x="526" y="294" font-size="14" fill="#a0a7b3" text-anchor="start" class="a" style="animation:fade 0.6s cubic-bezier(.22,.8,.24,1) 9.97s both">configuration</text>
 </svg>
