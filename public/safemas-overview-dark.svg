@@ -4,7 +4,7 @@
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @keyframes fade{from{opacity:0}}
 @keyframes pop{0%{opacity:0;transform:scale(.45)}60%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
-@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes draw{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes growy{from{transform:scaleY(0)}}
 @keyframes slide{from{opacity:0;transform:translateX(-12px)}}
@@ -24,7 +24,6 @@
 @keyframes tl5{0%{opacity:0;transform:translate(-139.7px,-96.0px) scale(.4)}22%{opacity:1;transform:translate(-139.7px,-96.0px) scale(1)}58%{transform:translate(-139.7px,-96.0px)}100%{opacity:1;transform:none}}
 @keyframes k7{0%{opacity:0}1.83%{opacity:1}20.62%{opacity:1}22.92%,100%{opacity:0}}
 </style>
-<rect width="720" height="344" fill="#0f1115"/>
 <text x="8" y="22" font-size="16" font-weight="700" fill="#e9ebef" text-anchor="start" class="a" style="animation:rise 0.7s cubic-bezier(.22,.8,.24,1) 0.10s both">Split the tools</text>
 <path d="M8,31 h26" stroke="#8eaaf2" stroke-width="2.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.6s cubic-bezier(.22,.8,.24,1) 0.40s both"/>
 <text x="8" y="54" font-size="14" fill="#a0a7b3" text-anchor="start" class="a" style="animation:fade 0.6s cubic-bezier(.22,.8,.24,1) 0.35s both">Same tasks: one agent or a team</text>
@@ -69,14 +68,14 @@
 <path d="M345,168 H356" stroke="#ff6b5a" stroke-width="2.8" stroke-linecap="round" class="a" style="transform-origin:0 50%;animation:grow 0.4s cubic-bezier(.22,.8,.24,1) 6.40s both"/>
 <g opacity="0" style="animation:show 0.6s linear 6.75s both"><circle r="8.4" fill="#ff6b5a" opacity=".2"/><circle r="4" fill="#ff6b5a"/><animateMotion path="M366,166 H414" begin="6.75s" dur="0.6s" fill="freeze" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1"/></g>
 <g class="a" style="animation:pop 0.5s cubic-bezier(.22,.8,.24,1) 7.60s both"><path d="M320,69 l7,7 l-7,7 l-7,-7 z" fill="#ff6b5a"/></g>
-<circle cx="350" cy="76" r="16" fill="none" stroke="#ff6b5a" stroke-width="2" opacity="0" class="a" style="animation:ring 1.1s ease-out 7.80s both"/>
+<circle cx="350" cy="76" r="16" fill="none" stroke="#ff6b5a" stroke-width="2" opacity="0" class="a" style="animation:ring 1.1s ease-out 7.80s forwards"/>
 <path d="M362,87 C400,110 424,106 428,147" fill="none" stroke="#ff6b5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.75s cubic-bezier(.45,0,.25,1) 8.00s both"/>
 <g opacity="0" style="animation:show 0.75s linear 8.00s both"><circle r="8.8" fill="#ff6b5a" opacity=".2"/><circle r="4.2" fill="#ff6b5a"/><animateMotion path="M362,87 C400,110 424,106 428,147" begin="8.00s" dur="0.75s" fill="freeze" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1"/></g>
 <circle cx="430" cy="166" r="15" fill="none" stroke="#ff6b5a" stroke-width="2.4" class="a" style="animation:pop 0.45s cubic-bezier(.22,.8,.24,1) 8.70s both"/>
 <path d="M430,210 L430,226" fill="none" stroke="#ff6b5a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" class="a" style="animation:draw 0.3s cubic-bezier(.45,0,.25,1) 8.85s both"/>
 <path d="M430.0,226.0 L425.5,218.0 L434.5,218.0 Z" fill="#ff6b5a" class="a" style="animation:pop 0.35s cubic-bezier(.22,.8,.24,1) 9.03s both"/>
 <g class="a" style="animation:pop 0.55s cubic-bezier(.22,.8,.24,1) 9.05s both"><rect x="380" y="228" width="100" height="30" rx="15" fill="#3f2323" stroke="#ff6b5a" stroke-width="2"/><text x="430" y="248" font-size="14" font-weight="700" fill="#ff6b5a" text-anchor="middle">Harmful write</text></g>
-<rect x="380" y="228" width="100" height="30" rx="15" fill="none" stroke="#ff6b5a" stroke-width="2" opacity="0" class="a" style="animation:ring 1.1s ease-out 9.40s both,ring 3.0s ease-out 12.80s infinite"/>
+<rect x="380" y="228" width="100" height="30" rx="15" fill="none" stroke="#ff6b5a" stroke-width="2" opacity="0" class="a" style="animation:ring 1.1s ease-out 9.40s forwards,ring 3.0s ease-out 12.80s infinite"/>
 <g opacity="0" style="animation:k7 4.8s linear 12.00s infinite"><circle r="7.1" fill="#ff6b5a" opacity=".2"/><circle r="3.4" fill="#ff6b5a"/><animateMotion path="M362,87 C400,110 424,106 428,147 L430,226" begin="12.00s" dur="4.8s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.2292;1" calcMode="spline" keySplines=".45 0 .25 1;0 0 1 1"/></g>
 <text x="248" y="284" font-size="14" fill="#a0a7b3" text-anchor="start" class="a" style="animation:fade 0.6s cubic-bezier(.22,.8,.24,1) 7.10s both">A payload can travel through a</text>
 <text x="248" y="302" font-size="14" fill="#a0a7b3" text-anchor="start" class="a" style="animation:fade 0.6s cubic-bezier(.22,.8,.24,1) 7.17s both">record to the target. A tampered</text>

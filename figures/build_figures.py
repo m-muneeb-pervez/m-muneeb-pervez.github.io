@@ -4,11 +4,11 @@
 
 Each paper gets one short animation that tells its story in three acts, left to right.
 Every figure is written twice to public/, as NAME-light.svg and NAME-dark.svg, each
-painted on the exact page background so it blends into the site. The page swaps the
+with a transparent background so it sits on the page in either theme. The page swaps the
 two with the dark-mode toggle (see .figure in src/style.css).
 
-  www-overview      Web Conference: apps ask for too much, people can't tell, Urdu audio helps
-  icwsm-pipeline    ICWSM: a misleading thumbnail, three signals in one prompt, an LLM's verdict
+  www-overview      Web Conference: apps ask for too much, Urdu audio makes it clear, people turn cautious
+  icwsm-pipeline    ICWSM: a thumbnail's promise, what the video holds, sorting at scale
   safemas-overview  safeMAS: tools split across a team, one tampered message, same exposure
   aio-overview      IMC: 10,068 searches, the AI Overview pushes results down, who loses space
 
@@ -60,7 +60,7 @@ BASE_CSS = """
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @keyframes fade{from{opacity:0}}
 @keyframes pop{0%{opacity:0;transform:scale(.45)}60%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
-@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes draw{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes growy{from{transform:scaleY(0)}}
 @keyframes slide{from{opacity:0;transform:translateX(-12px)}}
@@ -153,7 +153,7 @@ class Fig:
 
     def ring(self, shape, t0, again=None):
         """A pulse that rings out from a shape once, and then every few seconds if `again` is given."""
-        specs = [("ring", t0, 1.1, "ease-out")]
+        specs = [("ring", t0, 1.1, "ease-out", "forwards")]
         if again:
             specs.append(("ring", again, 3.0, "ease-out", "infinite"))
         self.add(shape.replace("/>", f' opacity="0"{an(*specs)}/>', 1))
@@ -161,8 +161,7 @@ class Fig:
     def save(self, path):
         t = self.t
         out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {self.h}" width="{W}" height="{self.h}" font-family="{FONT}">',
-               "<style>" + BASE_CSS + "\n".join(self.css) + "\n</style>",
-               f'<rect width="{W}" height="{self.h}" fill="{t["bg"]}"/>']
+               "<style>" + BASE_CSS + "\n".join(self.css) + "\n</style>"]
         out += self.p
         out.append("</svg>")
         with open(path, "w") as f:
@@ -213,7 +212,7 @@ def agent(cx, cy, r, stroke, fill, eyes):
 # ----------------------------------------------------------------------------
 # [1] The Web Conference 2026: (Mis-)Informed Consent
 # ----------------------------------------------------------------------------
-def www(t):
+def www(t, sid):
     s = Fig(340, t)
     ink, gray, acc, al, soft, line = t["ink"], t["gray"], t["accent"], t["alert"], t["soft"], t["line"]
 
@@ -270,160 +269,279 @@ def www(t):
 
     s.divider(236, 3.9)
 
-    # Act 2: 34 workers, 29 of whom did not understand basic permissions --------------
-    s.heading(250, 22, "People can't tell", 4.2)
-    s.text(250, 54, "34 factory workers in Lahore", fill=gray, a=an(("fade", 4.45, .6)))
-    idx = 0
-    for r, n in enumerate([9, 9, 8, 8]):
-        for c in range(n):
-            cx, cy = 262 + c * 24 + (12 if n == 8 else 0), 86 + r * 34
-            s.add(f'<g{an(("pop", 4.6 + (r + c) * .045, .5))}>{person(cx, cy, soft)}</g>')
-            if idx < 29:   # 29 of 34 is 85%
-                s.add(f'<g{an(("fade", 5.75 + idx * .033, .35))}>{person(cx, cy, acc)}</g>')
-            idx += 1
-    s.big(250, 246, "85%", acc, 6.85)
-    s.text(250, 268, "did not understand basic", fill=gray, a=an(("fade", 7.05, .6)))
-    s.text(250, 286, "app permissions", fill=gray, a=an(("fade", 7.12, .6)))
+    # Act 2: one worker, a policy they cannot read, and the same policy as Urdu audio ---------
+    s.heading(250, 22, "Make it clear in Urdu", 4.2)
+    s.add(f'<defs><clipPath id="{sid}bub"><rect x="332" y="46" width="144" height="94" rx="12"/></clipPath>'
+          f'<linearGradient id="{sid}sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{acc}" stop-opacity="0"/>'
+          f'<stop offset=".75" stop-color="{acc}" stop-opacity=".28"/><stop offset="1" stop-color="{acc}" stop-opacity=".7"/></linearGradient>'
+          f'<radialGradient id="{sid}glow"><stop offset="0" stop-color="{acc}" stop-opacity=".3"/><stop offset="1" stop-color="{acc}" stop-opacity="0"/></radialGradient></defs>')
+    # the worker, holding the phone
+    HX, HY = 284, 148
+    s.add(f'<g{an(("rise", 4.4, .8))}><circle cx="{HX}" cy="{HY}" r="17" fill="{t["adfill"]}"/>'
+          f'<path d="M{HX - 31},222 v-12 a31,27 0 0 1 62,0 v12 z" fill="{t["adfill"]}"/>'
+          f'<rect x="{HX + 13}" y="172" width="19" height="32" rx="4" fill="{t["bg"]}" stroke="{line}" stroke-width="1.8"/>'
+          f'<rect x="{HX + 16.5}" y="177" width="12" height="20" rx="1.5" fill="{t["tint"]}"/>'
+          f'<circle cx="{HX + 14}" cy="199" r="5.5" fill="{t["adfill"]}"/></g>')
+    # the speech bubble from the phone: first the policy in dense English
+    s.add(f'<g{an(("pop", 4.65, .6))}><path d="M344,140 L{HX + 26},170 L366,140 Z" fill="{t["bg"]}" stroke="{line}" stroke-width="1.6" stroke-linejoin="round"/>'
+          f'<rect x="332" y="46" width="144" height="94" rx="12" fill="{t["bg"]}" stroke="{line}" stroke-width="1.6"/>'
+          f'<path d="M346,139.2 h18" stroke="{t["bg"]}" stroke-width="2.6"/></g>')
+    s.css.append("@keyframes held{0%{opacity:0}12%{opacity:1}86%{opacity:1}100%{opacity:0}}")
+    s.add(f'<g opacity="0" style="animation:held 1.9s linear 4.8s both">'
+          f'<text x="346" y="68" font-size="14" font-weight="700" fill="{gray}">Privacy policy</text>'
+          + "".join(f'<path d="M346,{82 + i * 7.5} h{116 - (i * 29) % 41}" stroke="{soft}" stroke-width="2.4" stroke-linecap="round"/>'
+                    for i in range(7)) + '</g>')
+    # confusion above the head
+    s.add(f'<g opacity="0" style="animation:held 2.6s linear 5.0s both"><g{an(("pop", 5.0, .5))}>'
+          f'<circle cx="{HX - 22}" cy="{HY - 34}" r="12" fill="{t["panel"]}" stroke="{soft}" stroke-width="1.4"/>'
+          f'<text x="{HX - 22}" y="{HY - 28.5}" font-size="16" font-weight="700" fill="{gray}" text-anchor="middle">?</text></g></g>')
+    # the LLM passes over the bubble and rewrites it
+    s.css.append("@keyframes sweep{0%{opacity:0;transform:translateX(0)}10%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(170px)}}")
+    s.add(f'<g clip-path="url(#{sid}bub)"><rect x="290" y="46" width="44" height="94" fill="url(#{sid}sweep)" opacity="0"'
+          f' style="animation:sweep .95s {SOFT} 6.05s both"/></g>')
+    s.add(f'<g transform="translate(476,46)"><g{an(("pop", 5.85, .55), ("twinkle", 7.2, 3.2, "ease-in-out", "infinite"))}>'
+          f'<path d="{STAR}" transform="scale(1.25)" fill="{acc}"/></g></g>')
+    s.add(f'<g{an(("fade", 5.9, .5))}><rect x="420" y="20" width="44" height="21" rx="10.5" fill="{t["tint"]}" stroke="{acc}" stroke-width="1.4"/>'
+          f'<text x="442" y="35" font-size="13" font-weight="700" fill="{acc}" text-anchor="middle">LLM</text></g>')
+    # ... into Urdu audio that keeps playing
+    s.text(346, 68, "Urdu audio", 14, 700, acc, a=an(("fade", 6.55, .5)))
+    s.add(f'<g{an(("pop", 6.55, .5))}><circle cx="357" cy="103" r="12" fill="{acc}"/>'
+          f'<path d="M353.5,96.5 l9.5,6.5 l-9.5,6.5 z" fill="{t["on"]}"/></g>')
+    s.css.append("@keyframes wave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}")
+    for i, hgt in enumerate([12, 22, 32, 18, 28, 36, 20, 30, 14, 26, 34, 16, 24, 10]):
+        s.add(f'<rect x="{377 + i * 6.6:.1f}" y="{103 - hgt / 2}" width="3.6" height="{hgt}" rx="1.8" fill="{acc}"'
+              f' class="a" style="animation:growy .45s {EASE} {6.6 + i * .035:.2f}s both,'
+              f'wave {0.8 + (i % 4) * .17:.2f}s ease-in-out {7.25 + i * .06:.2f}s infinite"/>')
+    s.css.append("@keyframes arc{0%{opacity:0;transform:translateX(-4px)}30%{opacity:1}100%{opacity:0;transform:translateX(4px)}}")
+    for j in range(3):
+        r = 6 + j * 4.5
+        s.add(f'<path d="M{HX + 35},{188 - r} a{r},{r} 0 0 1 0,{2 * r}" fill="none" stroke="{acc}" stroke-width="2" stroke-linecap="round"'
+              f' opacity="0" class="a" style="transform-origin:{HX + 35}px 188px;animation:arc 1.8s ease-out {7.0 + j * .3:.2f}s infinite"/>')
+    # risk visuals: each permission gets a picture and a warning
+    for i, k in enumerate(["contacts", "pin", "camera", "sms"]):
+        x = 336 + i * 36
+        t0 = 7.15 + i * .12
+        s.add(f'<g{an(("pop", t0, .5))}><rect x="{x}" y="152" width="28" height="28" rx="6" fill="{t["bg"]}" stroke="{line}" stroke-width="1.5"/></g>')
+        s.add(icon(k, x + 6.5, 158.5, line, an(("fade", t0 + .1, .4)), 1.4))
+        s.add(f'<circle cx="{x + 27}" cy="153" r="5" fill="{al}" stroke="{t["bg"]}" stroke-width="1.5"{an(("pop", t0 + .2, .4))}/>')
+    s.text(405, 202, "Risk visuals", 14, 700, anchor="middle", a=an(("fade", 7.6, .5)))
+    # the penny drops
+    s.add(f'<g{an(("pop", 7.75, .55))}><circle cx="{HX - 22}" cy="{HY - 34}" r="12" fill="{t["atint"]}" stroke="{al}" stroke-width="1.6"/>'
+          f'<text x="{HX - 22}" y="{HY - 28.5}" font-size="16" font-weight="700" fill="{al}" text-anchor="middle">!</text></g>')
+    s.big(250, 254, "85%", acc, 5.3)
+    s.text(250, 276, "of 34 factory workers in Lahore", fill=gray, a=an(("fade", 5.45, .6)))
+    s.text(250, 294, "did not understand basic", fill=gray, a=an(("fade", 5.52, .6)))
+    s.text(250, 312, "app permissions", fill=gray, a=an(("fade", 5.59, .6)))
 
-    s.divider(482, 6.6)
+    s.divider(490, 7.6)
 
-    # Act 3: an LLM turns the policy into Urdu audio; risk visuals help more -----------
-    s.heading(496, 22, "Explain it in Urdu", 6.9)
-    s.add(icon("doc", 500, 46, line, an(("rise", 7.15, .6))))
-    s.arrow([(531, 63), (555, 63)], 7.4, .35)
-    s.add(f'<g{an(("pop", 7.65, .55))}><rect x="560" y="46" width="34" height="34" rx="6" fill="{t["tint"]}" stroke="{acc}" stroke-width="1.6"/>'
-          f'<text x="577" y="68.5" font-size="14" font-weight="700" fill="{acc}" text-anchor="middle">AI</text>'
-          + "".join(f'<path d="M{569 + k * 8},43 v-3 M{569 + k * 8},83 v3" stroke="{acc}" stroke-width="1.6" stroke-linecap="round"/>' for k in range(3))
-          + '</g>')
-    s.arrow([(599, 63), (623, 63)], 7.95, .35)
-    s.add(f'<g{an(("pop", 8.2, .55))}><path d="M630,57 h7 l9,-8 v28 l-9,-8 h-7 z" fill="{t["bg"]}" stroke="{line}" stroke-width="1.6" stroke-linejoin="round"/></g>')
-    for k in range(3):
-        r = 6 + k * 6
-        s.add(f'<path d="M{650},{63 - r} a{r},{r} 0 0 1 0,{2 * r}" fill="none" stroke="{acc}" stroke-width="1.7" stroke-linecap="round"'
-              f'{an(("fade", 8.45 + k * .12, .4), ("breathe", 10.6 + k * .25, 2.0, "ease-in-out", "infinite"))}/>')
-    s.text(514, 104, "Policy", fill=gray, anchor="middle", a=an(("fade", 7.3, .5)))
-    s.text(577, 104, "LLM", fill=gray, anchor="middle", a=an(("fade", 7.8, .5)))
-    s.text(654, 104, "Urdu audio", fill=gray, anchor="middle", a=an(("fade", 8.35, .5)))
-    stages = [("Before: confident", (88, 73), gray, 1.0),
-              ("After Urdu audio: cautious", (86, 42), acc, .55),
-              ("After audio + visuals: cautious", (94, 92), acc, 1.0)]
-    for k, (label, vals, color, op) in enumerate(stages):
-        y = 136 + k * 58
-        t0 = 8.75 + k * .55
-        s.text(500, y, label, 14, 700, a=an(("fade", t0, .5)))
-        for j, (who, v) in enumerate(zip(("Men", "Women"), vals)):
-            by = y + 8 + j * 17
-            s.text(500, by + 10.5, who, fill=gray, a=an(("fade", t0 + .1, .5)))
-            s.add(f'<rect x="552" y="{by}" width="{v * 1.15:.1f}" height="11" rx="2" fill="{color}" opacity="{op}"'
-                  f'{an(("grow", t0 + .15 + j * .1, .8), origin="0 50%")}/>')
-            s.text(round(558 + v * 1.15, 1), by + 10.5, f"{v}%", 14, 700, ink, a=an(("fade", t0 + .7 + j * .1, .4)))
-    s.text(500, 324, "34 people rated their confidence", fill=gray, a=an(("fade", 10.4, .6)))
+    # Act 3: the same people, now cautious. First with audio, then with visuals too ----------
+    s.heading(504, 22, "People turn cautious", 7.9)
+    s.text(504, 54, f'<tspan font-weight="700" fill="{ink}">Before:</tspan> 88% of men and', raw=True, fill=gray, a=an(("fade", 8.1, .6)))
+    s.text(504, 72, "73% of women felt confident", fill=gray, a=an(("fade", 8.15, .6)))
+    s.text(504, 90, "installing the finance app", fill=gray, a=an(("fade", 8.2, .6)))
+    # two steps, lit in turn
+    for j, (x, w, label, on) in enumerate([(504, 98, "Urdu audio", 8.7), (626, 86, "+ visuals", 10.5)]):
+        cx = x + w / 2
+        s.add(f'<g{an(("rise", 8.45 + j * .08, .5))}><rect x="{x}" y="108" width="{w}" height="26" rx="13" fill="none" stroke="{soft}" stroke-width="1.4"/>'
+              f'<text x="{cx}" y="126" font-size="14" font-weight="700" fill="{gray}" text-anchor="middle">{label}</text></g>')
+        s.add(f'<g{an(("pop", on, .5))}><rect x="{x}" y="108" width="{w}" height="26" rx="13" fill="{acc}"/>'
+              f'<text x="{cx}" y="126" font-size="14" font-weight="700" fill="{t["on"]}" text-anchor="middle">{label}</text></g>')
+    s.path("M604,121 H624", 10.25, .3, acc, 2)
+    R = 34
+    for j, (cx, who, v1, v2) in enumerate([(554, "Men", 86, 94), (664, "Women", 42, 92)]):
+        cy = 194
+        s.add(f'<circle cx="{cx}" cy="{cy}" r="58" fill="url(#{sid}glow)"{an(("fade", 11.3 + j * .1, 1.0))}/>')
+        s.add(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{t["panel"]}" stroke-width="11"{an(("fade", 8.6 + j * .1, .5))}/>'
+              f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{soft}" stroke-width="1" opacity=".6"{an(("fade", 8.6 + j * .1, .5))}/>')
+        kf = f"rg{j}"
+        s.css.append(f"@keyframes {kf}{{0%{{stroke-dasharray:0 100;opacity:0}}1%{{opacity:1}}"
+                     f"30%,72%{{stroke-dasharray:{v1} 100}}100%{{stroke-dasharray:{v2} 100}}}}")
+        s.add(f'<g transform="rotate(-90 {cx} {cy})"><circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{acc}" stroke-width="11"'
+              f' stroke-linecap="round" pathLength="100" stroke-dasharray="{v2} 100" style="animation:{kf} 3.4s {SOFT} {8.8 + j * .08:.2f}s both"/></g>')
+        s.add(f'<text x="{cx}" y="{cy + 7}" font-size="21" font-weight="700" fill="{gray}" text-anchor="middle" opacity="0"'
+              f' style="animation:held 2.2s linear 9.2s both">{v1}%</text>')
+        s.add(f'<g{an(("pop", 11.3 + j * .1, .55))}><text x="{cx}" y="{cy + 7}" font-size="21" font-weight="700" fill="{ink}" text-anchor="middle">{v2}%</text></g>')
+        s.text(cx, 252, who, 14, 700, anchor="middle", a=an(("fade", 8.8 + j * .1, .5)))
+    s.text(609, 286, "were cautious about", fill=gray, anchor="middle", a=an(("fade", 11.6, .6)))
+    s.text(609, 304, "installing the app", fill=gray, anchor="middle", a=an(("fade", 11.65, .6)))
     return s
 
 
 # ----------------------------------------------------------------------------
 # [2] AAAI ICWSM 2027: Separating Clicks from Baits
 # ----------------------------------------------------------------------------
+def scene(t, kind, w, h):
+    """An ordinary video frame, drawn in a w x h box at the origin."""
+    acc, ink = t["accent"], t["ink"]
+    sky = {"a": mix(t["bg"], acc, .18), "b": mix(t["bg"], t["gray"], .2), "c": mix(t["bg"], acc, .3)}[kind[1]]
+    fig = mix(sky, ink, .42)
+    out = f'<rect width="{w}" height="{h}" fill="{sky}"/>'
+    if kind[0] == "talk":      # someone talking to the camera at a desk
+        out += (f'<circle cx="{w * .42:.1f}" cy="{h * .36:.1f}" r="{h * .14:.1f}" fill="{fig}"/>'
+                f'<path d="M{w * .22:.1f},{h * .82:.1f} a{w * .2:.1f},{h * .3:.1f} 0 0 1 {w * .4:.1f},0 z" fill="{fig}"/>'
+                f'<rect x="0" y="{h * .78:.1f}" width="{w}" height="{h * .22:.1f}" fill="{mix(sky, ink, .25)}"/>')
+    elif kind[0] == "room":    # a plain room with a window
+        out += (f'<rect x="{w * .58:.1f}" y="{h * .16:.1f}" width="{w * .26:.1f}" height="{h * .34:.1f}" fill="{t["bg"]}" opacity=".7"/>'
+                f'<rect x="{w * .12:.1f}" y="{h * .52:.1f}" width="{w * .36:.1f}" height="{h * .26:.1f}" rx="2" fill="{fig}"/>'
+                f'<rect x="0" y="{h * .78:.1f}" width="{w}" height="{h * .22:.1f}" fill="{mix(sky, ink, .25)}"/>')
+    else:                      # hands holding a small object
+        out += (f'<path d="M0,{h * .9:.1f} C{w * .2:.1f},{h * .55:.1f} {w * .35:.1f},{h * .62:.1f} {w * .45:.1f},{h * .66:.1f} '
+                f'L{w * .55:.1f},{h * .66:.1f} C{w * .65:.1f},{h * .62:.1f} {w * .8:.1f},{h * .55:.1f} {w},{h * .9:.1f} V{h} H0 Z" fill="{fig}"/>'
+                f'<rect x="{w * .43:.1f}" y="{h * .5:.1f}" width="{w * .14:.1f}" height="{h * .14:.1f}" rx="1.5" fill="{mix(sky, ink, .7)}"/>')
+    return out
+
+
 def icwsm(t, sid):
     s = Fig(340, t)
     ink, gray, acc, al, soft, line = t["ink"], t["gray"], t["accent"], t["alert"], t["soft"], t["line"]
+    s.add(f'<defs>'
+          f'<linearGradient id="{sid}night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{mix(t["bg"], acc, .62)}"/>'
+          f'<stop offset="1" stop-color="{mix(t["bg"], acc, .2)}"/></linearGradient>'
+          f'<radialGradient id="{sid}hot"><stop offset="0" stop-color="{al}" stop-opacity=".75"/><stop offset=".45" stop-color="{al}" stop-opacity=".28"/>'
+          f'<stop offset="1" stop-color="{al}" stop-opacity="0"/></radialGradient>'
+          f'<radialGradient id="{sid}cool"><stop offset="0" stop-color="{acc}" stop-opacity=".35"/><stop offset="1" stop-color="{acc}" stop-opacity="0"/></radialGradient>'
+          f'<clipPath id="{sid}tn"><rect x="8" y="42" width="218" height="123" rx="8"/></clipPath>'
+          f'<clipPath id="{sid}strip"><rect x="254" y="44" width="222" height="58"/></clipPath>'
+          f'</defs>')
 
-    # Act 1: a thumbnail that promises more than the video holds -----------------------
-    s.heading(8, 22, "A misleading thumbnail", 0.1)
-    tx, ty, tw, th = 8, 46, 180, 101
-    s.add(f'<defs><clipPath id="{sid}th"><rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="6"/></clipPath></defs>')
-    s.add(f'<g{an(("rise", .3, .8))}><rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="6" fill="{t["tint"]}"/></g>')
-    s.add(f'<g clip-path="url(#{sid}th)"><path d="M{tx},{ty + 84} C{tx + 40},{ty + 62} {tx + 70},{ty + 70} {tx + 100},{ty + 80} '
-          f'S{tx + 160},{ty + 64} {tx + tw},{ty + 72} V{ty + th} H{tx} Z" fill="{soft}"{an(("rise", .55, .8))}/></g>')
-    s.add(f'<g{an(("pop", .8, .55))}><rect x="{tx + 36}" y="{ty + 44}" width="30" height="26" rx="4" fill="{ink}"/>'
-          f'<text x="{tx + 51}" y="{ty + 63}" font-size="17" font-weight="700" fill="{t["bg"]}" text-anchor="middle">?</text></g>')
-    s.add(f'<g transform="rotate(-80 {tx + 51} {ty + 57})"><circle cx="{tx + 51}" cy="{ty + 57}" r="27" fill="none" stroke="{al}" stroke-width="3" '
-          f'pathLength="1" stroke-dasharray="1"{an(("draw", 1.15, .55, SOFT))}/></g>')
-    s.arrow([(tx + 130, ty + 50), (tx + 106, ty + 56), (tx + 85, ty + 58)], 1.55, .45, al, 3)
-    s.add(f'<g transform="rotate(-5 {tx + 134} {ty + 22})"><g{an(("pop", 1.95, .5))}>'
-          f'<rect x="{tx + 90}" y="{ty + 10}" width="86" height="24" rx="3" fill="{al}"/>'
-          f'<text x="{tx + 133}" y="{ty + 27}" font-size="14" font-weight="700" fill="{t["on"]}" text-anchor="middle">SHOCKING!</text></g></g>')
-    s.add(f'<g{an(("fade", 2.1, .5))}><rect x="{tx + tw - 40}" y="{ty + th - 24}" width="34" height="18" rx="3" fill="{ink}" opacity=".85"/>'
-          f'<path d="M{tx + tw - 27},{ty + th - 19.5} l8,4.5 l-8,4.5 z" fill="{t["bg"]}"/></g>')
-    s.add(f'<g{an(("rise", 2.25, .6))}><circle cx="{tx + 10}" cy="{ty + th + 20}" r="10" fill="{soft}"/>'
-          f'<rect x="{tx + 28}" y="{ty + th + 12}" width="148" height="7" rx="3.5" fill="{line}"/>'
-          f'<rect x="{tx + 28}" y="{ty + th + 25}" width="96" height="7" rx="3.5" fill="{soft}"/></g>')
-    # at the end of the story, the verdict comes back to the thumbnail
-    s.add(f'<rect x="{tx - 3}" y="{ty - 3}" width="{tw + 6}" height="{th + 6}" rx="8" fill="none" stroke="{al}" stroke-width="2.5"'
-          f' pathLength="1" stroke-dasharray="1"{an(("draw", 8.9, .7, SOFT))}/>')
-    s.add(f'<g{an(("pop", 9.3, .5))}><rect x="{tx + 6}" y="{ty + th - 30}" width="92" height="24" rx="12" fill="{al}"/>'
-          f'<text x="{tx + 52}" y="{ty + th - 13}" font-size="14" font-weight="700" fill="{t["on"]}" text-anchor="middle">Misleading</text></g>')
-    s.text(8, 200, "2,843 videos", 15, 700, a=an(("fade", 2.55, .6)))
-    s.text(8, 220, "from 8 countries", fill=gray, a=an(("fade", 2.62, .6)))
-    for i, cc in enumerate(["PK", "BR", "ID", "MX", "US", "UK", "ES", "IT"]):
-        x, y = 8 + (i % 4) * 44, 234 + (i // 4) * 30
-        s.add(f'<g{an(("pop", 2.8 + i * .07, .45))}><rect x="{x}" y="{y}" width="36" height="22" rx="11" fill="none" stroke="{soft}" stroke-width="1.4"/>'
-              f'<text x="{x + 18}" y="{y + 16}" font-size="14" fill="{gray}" text-anchor="middle">{cc}</text></g>')
-    s.text(8, 318, "half misleading, half not", fill=gray, a=an(("fade", 3.4, .6)))
+    # Act 1: the promise. One thumbnail builds up its bait ---------------------------------
+    s.heading(8, 22, "The promise", 0.1)
+    TX, TY = 8, 42
+    s.add(f'<g{an(("rise", .3, .8))}><g clip-path="url(#{sid}tn)">'
+          f'<rect x="{TX}" y="{TY}" width="218" height="123" fill="url(#{sid}night)"/>'
+          f'<path d="M{TX},{TY + 100} C{TX + 50},{TY + 84} {TX + 100},{TY + 92} {TX + 140},{TY + 98} S{TX + 200},{TY + 86} {TX + 218},{TY + 92} V{TY + 123} H{TX} Z" '
+          f'fill="{mix(acc, ink, .45)}"/></g></g>')
+    bx, by = TX + 70, TY + 72          # the mystery object
+    s.add(f'<g clip-path="url(#{sid}tn)"><circle cx="{bx}" cy="{by}" r="48" fill="url(#{sid}hot)"'
+          f'{an(("fade", .8, .9), ("breathe", 3.0, 2.4, "ease-in-out", "infinite"))}/></g>')
+    s.add(f'<g{an(("pop", .95, .6))}><rect x="{bx - 17}" y="{by - 15}" width="34" height="30" rx="4" fill="{ink}"/>'
+          f'<text x="{bx}" y="{by + 7.5}" font-size="21" font-weight="700" fill="{t["bg"]}" text-anchor="middle">?</text></g>')
+    s.add(f'<g transform="rotate(-100 {bx} {by})"><circle cx="{bx}" cy="{by}" r="30" fill="none" stroke="{al}" stroke-width="3.5" '
+          f'pathLength="1" stroke-dasharray="1"{an(("draw", 1.45, .6, SOFT))}/></g>')
+    s.arrow([(TX + 176, TY + 44), (TX + 140, TY + 56), (TX + 106, TY + 66)], 1.85, .45, al, 3.5)
+    s.css.append("@keyframes slam{0%{opacity:0;transform:scale(1.9)}55%{opacity:1;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}")
+    s.add(f'<g transform="rotate(-6 {TX + 160} {TY + 20})"><g class="a" style="animation:slam .55s {EASE} 2.3s both">'
+          f'<rect x="{TX + 112}" y="{TY + 8}" width="96" height="25" rx="3" fill="{al}"/>'
+          f'<text x="{TX + 160}" y="{TY + 26}" font-size="15" font-weight="700" fill="{t["on"]}" text-anchor="middle">SHOCKING!</text></g></g>')
+    fx, fy = TX + 178, TY + 86
+    s.add(f'<g{an(("pop", 2.7, .55))}><circle cx="{fx}" cy="{fy}" r="17" fill="{t["bg"]}" stroke="{al}" stroke-width="2.4"/>'
+          f'<circle cx="{fx - 6}" cy="{fy - 4}" r="2.2" fill="{ink}"/><circle cx="{fx + 6}" cy="{fy - 4}" r="2.2" fill="{ink}"/>'
+          f'<ellipse cx="{fx}" cy="{fy + 6}" rx="4" ry="5.5" fill="{ink}"/></g>')
+    s.add(f'<g{an(("fade", 2.9, .5))}><rect x="{TX + 6}" y="{TY + 99}" width="20" height="16" rx="3" fill="{ink}" opacity=".8"/>'
+          f'<path d="M{TX + 13},{TY + 103} l7,4 l-7,4 z" fill="{t["bg"]}"/></g>')
+    # below the thumbnail, the video's title and channel
+    s.add(f'<g{an(("rise", 3.0, .6))}><circle cx="{TX + 11}" cy="{TY + 143}" r="10" fill="{soft}"/>'
+          f'<rect x="{TX + 28}" y="{TY + 135}" width="170" height="7" rx="3.5" fill="{line}"/>'
+          f'<rect x="{TX + 28}" y="{TY + 148}" width="104" height="7" rx="3.5" fill="{soft}"/></g>')
+    # the verdict comes back here at the end: the promise is stamped
+    s.add(f'<rect x="{TX}" y="{TY}" width="218" height="123" rx="8" fill="{t["bg"]}" opacity=".42"{an(("fade", 8.3, .6))}/>')
+    s.add(f'<g transform="rotate(-8 {TX + 109} {TY + 62})"><g class="a" style="animation:slam .6s {EASE} 8.25s both">'
+          f'<rect x="{TX + 43}" y="{TY + 46}" width="132" height="32" rx="5" fill="{t["bg"]}" stroke="{al}" stroke-width="3"/>'
+          f'<text x="{TX + 109}" y="{TY + 68}" font-size="17" font-weight="700" fill="{al}" text-anchor="middle" letter-spacing="1.5">MISLEADING</text></g></g>')
+    s.ring(f'<rect x="{TX}" y="{TY}" width="218" height="123" rx="8" fill="none" stroke="{al}" stroke-width="3"/>', 8.5)
+    s.add(f'<rect x="{TX - 1.5}" y="{TY - 1.5}" width="221" height="126" rx="9" fill="none" stroke="{al}" stroke-width="3"{an(("fade", 8.4, .5))}/>')
+    s.text(8, 232, "2,843 videos", 15, 700, a=an(("fade", 3.3, .6)))
+    s.text(8, 252, "from 8 countries, half", fill=gray, a=an(("fade", 3.37, .6)))
+    s.text(8, 270, "misleading and half not", fill=gray, a=an(("fade", 3.44, .6)))
 
-    s.divider(204, 3.2)
+    s.divider(240, 3.4)
 
-    # Act 2: three signals and two similar examples go into one prompt -----------------
-    s.heading(218, 22, "Read three signals", 3.5)
-    chips = [("thumb", "Thumbnail", 52), ("subs", "Subtitles", 98), ("desc", "Description", 144)]
-    for i, (k, label, y) in enumerate(chips):
-        t0 = 3.8 + i * .15
-        s.add(f'<g{an(("slide", t0, .6))}><rect x="218" y="{y}" width="130" height="36" rx="7" fill="{t["bg"]}" stroke="{line}" stroke-width="1.5"/></g>')
-        s.add(icon(k, 226, y + 8, line, an(("slide", t0 + .05, .6)), 1.5))
-        s.text(260, y + 23, label, 14, 700, a=an(("slide", t0 + .08, .6)))
-    PX, PY, PW, PH = 370, 46, 130, 160
-    for i, (_, _, y) in enumerate(chips):
-        s.path(f"M348,{y + 18} H362 V126", 4.35 + i * .05, .4)
-    s.arrow([(362, 126), (PX - 1, 126)], 4.7, .25)
-    s.add(f'<g{an(("rise", 4.25, .7))}><rect x="{PX}" y="{PY}" width="{PW}" height="{PH}" rx="9" fill="{t["bg"]}" stroke="{line}" stroke-width="1.6"/></g>')
-    s.text(PX + 12, PY + 24, "Prompt", 15, 700, a=an(("fade", 4.4, .5)))
-    for i, (k, _, y) in enumerate(chips):
-        s.token(f"M348,{y + 18} H362 V126 H{PX + 27 + i * 35}", 4.9 + i * .12, .7, acc, 3.5)
-        s.add(f'<g{an(("pop", 5.5 + i * .12, .45))}><rect x="{PX + 10 + i * 35}" y="{PY + 36}" width="33" height="27" rx="5" fill="{t["tint"]}"/>'
-              + icon(k, PX + 13.5 + i * 35, PY + 40, acc, sw=1.3) + '</g>')
-    # the example bank sends two similar examples up
-    s.add(f'<g{an(("rise", 6.0, .6))}><rect x="{PX}" y="272" width="{PW}" height="34" rx="7" fill="{t["panel"]}" stroke="{soft}" stroke-width="1.4"/></g>')
-    s.text(PX + PW / 2, 294, "Example bank", 14, 700, anchor="middle", a=an(("fade", 6.1, .5)))
-    s.arrow([(PX + 104, 268), (PX + 104, PY + PH + 4)], 6.3, .4, acc, 1.8)
-    s.text(PX + 94, 238, "2 similar", fill=acc, anchor="end", a=an(("fade", 6.45, .5)))
-    s.text(PX + 94, 256, "examples", fill=acc, anchor="end", a=an(("fade", 6.5, .5)))
-    for i in range(2):
-        y = PY + 74 + i * 26
-        kf = f"ex{i}"
-        s.css.append(f"@keyframes {kf}{{0%{{opacity:0;transform:translateY({272 - y}px) scale(.8)}}30%{{opacity:1}}100%{{opacity:1;transform:none}}}}")
-        s.add(f'<g class="a" style="animation:{kf} .8s {EASE} {6.6 + i * .18:.2f}s both">'
-              f'<rect x="{PX + 10}" y="{y}" width="{PW - 20}" height="20" rx="4" fill="{t["bg"]}" stroke="{acc}" stroke-width="1.3"/>'
-              f'<rect x="{PX + 15}" y="{y + 4}" width="18" height="12" rx="2" fill="{t["tint"]}"/>'
-              f'<path d="M{PX + 39},{y + 8} h{58 - i * 14} M{PX + 39},{y + 13} h{40 + i * 10}" stroke="{soft}" stroke-width="2.4" stroke-linecap="round"/></g>')
-    s.text(PX + PW / 2, PY + PH - 12, "dynamic few-shot", fill=acc, anchor="middle", a=an(("fade", 7.05, .5)))
+    # Act 2: what the video holds, read by the LLM -------------------------------------------
+    s.heading(254, 22, "What the video holds", 3.7)
+    # a film strip of ordinary frames that keeps rolling
+    s.add(f'<g{an(("rise", 3.95, .7))}><rect x="254" y="44" width="222" height="58" rx="4" fill="{mix(t["bg"], ink, .82)}"/></g>')
+    frames = [("talk", "a"), ("room", "b"), ("hands", "c"), ("talk", "b"), ("room", "a"), ("hands", "b"), ("talk", "a"), ("room", "b")]
+    FW, FH, FG = 64, 38, 8
+    strip = "".join(f'<g transform="translate({258 + i * (FW + FG)},54)">{scene(t, f, FW, FH)}</g>' for i, f in enumerate(frames))
+    holes = "".join(f'<rect x="{258 + i * 12}" y="47" width="6" height="4" rx="1" fill="{t["bg"]}" opacity=".55"/>'
+                    f'<rect x="{258 + i * 12}" y="95" width="6" height="4" rx="1" fill="{t["bg"]}" opacity=".55"/>' for i in range(40))
+    s.css.append(f"@keyframes roll{{from{{transform:translateX(0)}}to{{transform:translateX(-{3 * (FW + FG)}px)}}}}")
+    s.add(f'<g clip-path="url(#{sid}strip)"><g{an(("fade", 4.1, .6))}>'
+          f'<g style="animation:roll 6s linear 4.1s infinite">{strip}{holes}</g></g></g>')
+    rows = [("subs", "Subtitles", 120), ("desc", "Description", 154), ("ex", "2 similar examples", 188)]
+    for j, (k, label, y) in enumerate(rows):
+        t0 = 4.5 + j * .22
+        if k == "ex":
+            s.add(f'<g{an(("slide", t0, .5))}><rect x="254" y="{y + 1}" width="22" height="14" rx="2.5" fill="{t["bg"]}" stroke="{acc}" stroke-width="1.4"/>'
+                  f'<rect x="259" y="{y + 6}" width="22" height="14" rx="2.5" fill="{t["bg"]}" stroke="{acc}" stroke-width="1.4"/></g>')
+        else:
+            s.add(icon(k, 254 if k == "subs" else 256, y, line, an(("slide", t0, .5)), 1.5))
+        s.text(290, y + 15, label, 14, 700, a=an(("slide", t0 + .05, .5)))
+    for j, (y, w) in enumerate([(124, 52), (131, 34), (158, 44), (165, 28)]):
+        s.add(f'<path d="M{410},{y + 4} h{w}" stroke="{soft}" stroke-width="3" stroke-linecap="round"'
+              f'{an(("grow", 4.7 + j * .1, .5), origin="0 50%")}/>')
+    # the LLM, as a lens, carries the question from the thumbnail into the video
+    lens = (f"M{bx},{by} C{bx + 90},{by - 70} 240,74 292,73 L440,73 "
+            f"C470,73 470,128 440,128 L320,128 C300,128 300,162 320,162 L440,162 C462,162 462,196 440,196 L322,196")
+    s.css.append("@keyframes lens{0%{opacity:0}6%{opacity:1}94%{opacity:1}100%{opacity:0}}")
+    s.add(f'<g opacity="0" style="animation:lens 3.1s linear 5.1s both">'
+          f'<circle r="34" fill="url(#{sid}cool)"/>'
+          f'<circle r="20" fill="{t["bg"]}" fill-opacity=".35" stroke="{acc}" stroke-width="3"/>'
+          f'<path d="M14,14 l10,10" stroke="{acc}" stroke-width="5" stroke-linecap="round"/>'
+          f'<path d="M-11,-6 a12,12 0 0 1 8,-8" fill="none" stroke="{t["bg"]}" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>'
+          f'<text y="5" font-size="14" font-weight="700" fill="{acc}" text-anchor="middle">LLM</text>'
+          f'<animateMotion path="{lens}" begin="5.1s" dur="3.1s" fill="freeze" keyPoints="0;.2;1" keyTimes="0;.22;1" '
+          f'calcMode="spline" keySplines=".45 0 .25 1;.45 0 .4 1"/></g>')
+    for j, (_, _, y) in enumerate(rows):
+        s.add(f'<circle cx="{466}" cy="{y + 9}" r="7" fill="{acc}"{an(("pop", 6.45 + j * .42, .4))}/>'
+              f'<path d="M462.5,{y + 9} l2.5,2.7 l4.6,-5" fill="none" stroke="{t["on"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+              f'{an(("fade", 6.55 + j * .42, .3))}/>')
+    s.add(f'<g{an(("pop", 7.85, .55))}><rect x="254" y="224" width="210" height="32" rx="16" fill="{t["atint"]}" stroke="{al}" stroke-width="2"/>'
+          f'<text x="359" y="245" font-size="14" font-weight="700" fill="{al}" text-anchor="middle">The thumbnail oversells it</text></g>')
+    s.text(254, 288, "The LLM checks the promise", fill=gray, a=an(("fade", 5.3, .6)))
+    s.text(254, 306, "against what the video holds", fill=gray, a=an(("fade", 5.37, .6)))
 
-    s.divider(512, 6.9)
+    s.divider(490, 8.0)
 
-    # Act 3: an LLM judges, and the thumbnail is flagged --------------------------------
-    s.heading(526, 22, "An LLM judges it", 7.1)
-    s.arrow([(PX + PW, 126), (525, 126)], 7.35, .3)
-    LX, LY = 528, 94
-    s.add(f'<defs><clipPath id="{sid}llm"><rect x="{LX}" y="{LY}" width="64" height="64" rx="10"/></clipPath></defs>')
-    s.add(f'<g{an(("pop", 7.5, .55))}><rect x="{LX}" y="{LY}" width="64" height="64" rx="10" fill="{t["bg"]}" stroke="{line}" stroke-width="1.7"/>'
-          f'<text x="{LX + 32}" y="{LY + 38}" font-size="18" font-weight="700" fill="{ink}" text-anchor="middle">LLM</text></g>')
-    s.css.append("@keyframes scan{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}85%{opacity:.9}100%{opacity:0;transform:translateY(60px)}}")
-    s.add(f'<g clip-path="url(#{sid}llm)"><rect x="{LX}" y="{LY + 1}" width="64" height="3" fill="{acc}" opacity="0"'
-          f' style="animation:scan .8s {SOFT} 8.0s 2 both"/></g>')
-    s.text(LX + 32, 182, "4 proprietary,", fill=gray, anchor="middle", a=an(("fade", 7.7, .5)))
-    s.text(LX + 32, 200, "2 open-weight", fill=gray, anchor="middle", a=an(("fade", 7.78, .5)))
-    s.path(f"M{LX + 64},126 H598 V100 H603", 8.0, .35)
-    s.path("M598,126 V152 H603", 8.0, .35)
-    for y, label, tt in [(84, "Misleading", 7.8), (136, "Not misleading", 7.9)]:
-        s.add(f'<g{an(("rise", tt, .6))}><rect x="603" y="{y}" width="114" height="32" rx="16" fill="{t["bg"]}" stroke="{soft}" stroke-width="1.5"/>'
-              f'<text x="660" y="{y + 21}" font-size="14" fill="{gray}" text-anchor="middle">{label}</text></g>')
-    s.token(f"M{LX + 64},126 H598 V100 H630", 8.55, .5, al, 3.6)
-    s.add(f'<g{an(("pop", 8.95, .55))}><rect x="603" y="84" width="114" height="32" rx="16" fill="{t["atint"]}" stroke="{al}" stroke-width="2"/>'
-          f'<text x="660" y="105" font-size="14" font-weight="700" fill="{al}" text-anchor="middle">Misleading</text></g>')
-    s.ring(f'<rect x="603" y="84" width="114" height="32" rx="16" fill="none" stroke="{al}" stroke-width="2"/>', 9.3, 12.5)
-    s.token(f"M{PX + PW},126 H{LX + 64} H598 V100 H630", 11.0, 1.5, acc, 3.2, loop=4.0)
-    s.big(526, 254, "93.8%", acc, 9.7)
-    s.text(526, 276, "accuracy for the best", fill=gray, a=an(("fade", 9.9, .6)))
-    s.text(526, 294, "configuration", fill=gray, a=an(("fade", 9.97, .6)))
+    # Act 3: the same check at scale, and how often it is right ------------------------------
+    s.heading(504, 22, "At scale", 8.3)
+    SX, SY = 560, 104
+    s.path(f"M504,{SY} H{SX - 22}", 8.5, .4, soft, 2)
+    up = f"M504,{SY} H{SX} C{SX + 30},{SY} {SX + 28},62 {SX + 62},62 H700"
+    dn = f"M504,{SY} H{SX} C{SX + 30},{SY} {SX + 28},146 {SX + 62},146 H700"
+    s.path(f"M{SX + 22},{SY - 6} C{SX + 32},{SY - 14} {SX + 30},62 {SX + 62},62 H700", 8.65, .5, mix(t["bg"], al, .5), 2)
+    s.path(f"M{SX + 22},{SY + 6} C{SX + 32},{SY + 14} {SX + 30},146 {SX + 62},146 H700", 8.7, .5, mix(t["bg"], acc, .5), 2)
+    # a steady stream of thumbnails, each sorted as it passes the LLM
+    period, travel = 4.2, 2.4
+    f = travel / period
+    for i in range(6):
+        bad = i in (0, 2, 3)
+        path = up if bad else dn
+        start = 9.0 + i * .7
+        kf = f"st{i}"
+        hit = f * 100 * .42
+        s.css.append(f"@keyframes {kf}{{0%{{opacity:0}}{f * 8:.2f}%{{opacity:1}}{f * 88:.2f}%{{opacity:1}}{f * 100:.2f}%,100%{{opacity:0}}}}")
+        s.css.append(f"@keyframes {kf}b{{0%,{hit:.2f}%{{opacity:0}}{hit + 2:.2f}%,100%{{opacity:1}}}}")
+        col = al if bad else acc
+        s.add(f'<g opacity="0" style="animation:{kf} {period}s linear {start:.2f}s infinite">'
+              f'<g transform="translate(-16,-9)"><rect width="32" height="18" rx="3" fill="{mix(t["bg"], acc, .3 if i % 2 else .18)}"/>'
+              f'<path d="M0,13 C8,9 16,11 22,12 S30,10 32,11 V15 Q32,18 29,18 H3 Q0,18 0,15 Z" fill="{mix(acc, ink, .4)}"/>'
+              + (f'<rect x="5" y="4" width="8" height="7" rx="1" fill="{ink}"/>' if bad else '')
+              + f'<rect x="-1.5" y="-1.5" width="35" height="21" rx="4" fill="none" stroke="{col}" stroke-width="2.4" opacity="0"'
+              f' style="animation:{kf}b {period}s linear {start:.2f}s infinite"/></g>'
+              f'<animateMotion path="{path}" begin="{start:.2f}s" dur="{period}s" repeatCount="indefinite" '
+              f'keyPoints="0;1;1" keyTimes="0;{f:.4f};1" calcMode="spline" keySplines=".35 0 .45 1;0 0 1 1"/></g>')
+    s.add(f'<circle cx="{SX}" cy="{SY}" r="40" fill="url(#{sid}cool)"{an(("fade", 8.8, .6), ("breathe", 9.6, 2.1, "ease-in-out", "infinite"))}/>')
+    s.add(f'<g{an(("pop", 8.6, .55))}><circle cx="{SX}" cy="{SY}" r="22" fill="{t["tint"]}" stroke="{acc}" stroke-width="2.5"/>'
+          f'<text x="{SX}" y="{SY + 5}" font-size="14" font-weight="700" fill="{acc}" text-anchor="middle">LLM</text></g>')
+    s.text(SX + 40, 50, "Misleading", 14, 700, al, a=an(("fade", 8.9, .5)))
+    s.text(SX + 40, 174, "Not misleading", 14, 700, acc, a=an(("fade", 8.95, .5)))
+    s.text(504, 214, "Tested on 4 proprietary and", fill=gray, a=an(("fade", 9.2, .6)))
+    s.text(504, 232, "2 open-weight LLMs", fill=gray, a=an(("fade", 9.27, .6)))
+    # the payoff: accuracy, as a dial that fills
+    GX, GY = 534, 288
+    s.add(f'<circle cx="{GX}" cy="{GY}" r="40" fill="url(#{sid}cool)"{an(("fade", 10.4, .8))}/>')
+    s.add(f'<circle cx="{GX}" cy="{GY}" r="27" fill="none" stroke="{t["panel"]}" stroke-width="8"{an(("fade", 9.6, .5))}/>')
+    s.add(f'<g transform="rotate(-90 {GX} {GY})"><circle cx="{GX}" cy="{GY}" r="27" fill="none" stroke="{acc}" stroke-width="8" stroke-linecap="round" '
+          f'pathLength="100" stroke-dasharray="93.8 100"'
+          f' style="animation:dial 1.6s {SOFT} 9.8s both"/></g>')
+    s.css.append("@keyframes dial{0%{stroke-dasharray:0 100;opacity:0}1%{opacity:1}}")
+    s.add(f'<path d="M{GX - 9},{GY} l6,6.5 l12,-13" fill="none" stroke="{acc}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"'
+          f' pathLength="1" stroke-dasharray="1"{an(("draw", 11.2, .45, SOFT))}/>')
+    s.big(574, 292, "93.8%", acc, 11.0)
+    s.text(574, 314, "accuracy for the best", fill=gray, a=an(("fade", 11.2, .6)))
+    s.text(574, 332, "configuration", fill=gray, a=an(("fade", 11.27, .6)))
     return s
 
 
@@ -649,7 +767,7 @@ def aio(t, sid):
 
 
 FIGURES = {
-    "www-overview": lambda t, sid: www(t),
+    "www-overview": www,
     "icwsm-pipeline": icwsm,
     "safemas-overview": lambda t, sid: safemas(t),
     "aio-overview": aio,

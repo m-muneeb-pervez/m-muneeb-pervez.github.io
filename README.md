@@ -40,7 +40,7 @@ The build uses relative paths, so `dist/` also works on any other static host, a
 
 ## Figures
 
-The paper figures in the Publications section are SVGs. Each one exists twice in `public/`, as `NAME-light.svg` and `NAME-dark.svg`, painted on the exact page background so it blends in. The page shows one or the other depending on the dark-mode toggle (an image cannot read the page's theme, so two files are needed).
+The paper figures in the Publications section are SVGs. Each one exists twice in `public/`, as `NAME-light.svg` and `NAME-dark.svg`, with a transparent background so it sits on the page in either theme. The page shows one or the other depending on the dark-mode toggle (an image cannot read the page's theme, so two files are needed).
 
 Each figure is a short animation that explains its paper in three acts, left to right, and then settles into a gentle loop. The animation lives inside the SVG itself (CSS keyframes, plus SMIL for the dots that travel along lines), so the files still work as plain `<img>` sources. Every element's resting style is its final state, so a print, an old viewer, or a visitor who asks for reduced motion sees the complete, still figure. `src/main.js` plays a figure again from the start each time it scrolls into view.
 
