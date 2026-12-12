@@ -263,12 +263,14 @@ def www(t, sid):
     s.css.append("@keyframes sweep{0%{opacity:0;transform:translateY(0)}10%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateY(300px)}}")
     s.add(f'<g clip-path="url(#{sid}scr)"><rect x="50" y="-20" width="150" height="60" fill="url(#{sid}sw)" opacity="0"'
           f' style="animation:sweep 1s {SOFT} 5.75s both"/></g>')
-    s.add(f'<g transform="translate(200,40)"><g{an(("pop", 5.6, .55), ("twinkle", 7.0, 3.2, "ease-in-out", "infinite"))}>'
-          f'<path d="{STAR}" transform="scale(1.4)" fill="{acc}"/></g></g>')
-    s.text(222, 44, "LLM", 14, 700, acc, a=an(("fade", 5.7, .5)))
-    s.text(62, 64, "Urdu audio", 14, 700, acc, a=an(("fade", 6.2, .5)))
-    s.add(f'<g{an(("pop", 6.25, .55))}><circle cx="125" cy="106" r="22" fill="{acc}"/>'
-          f'<path d="M118,95 l18,11 l-18,11 z" fill="{t["on"]}"/></g>')
+    # the LLM's version gets its own header bar, inside the screen
+    s.add(f'<rect x="50" y="40" width="150" height="30" fill="{acc}"{an(("fade", 6.05, .45))}/>')
+    s.add(f'<g transform="translate(66,55)"><g{an(("pop", 6.1, .55), ("twinkle", 7.0, 3.2, "ease-in-out", "infinite"))}>'
+          f'<path d="{STAR}" transform="scale(1.05)" fill="{t["on"]}"/></g></g>')
+    s.text(80, 60, "LLM version", 14, 700, t["on"], a=an(("fade", 6.15, .5)))
+    s.add(f'<g{an(("pop", 6.25, .55))}><circle cx="80" cy="104" r="19" fill="{acc}"/>'
+          f'<path d="M74,94.5 l15,9.5 l-15,9.5 z" fill="{t["on"]}"/></g>')
+    s.text(108, 109, "Urdu audio", 14, 700, acc, a=an(("fade", 6.4, .5)))
     s.css.append("@keyframes wave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}")
     for i, hgt in enumerate([8, 16, 24, 14, 28, 20, 32, 18, 26, 12, 30, 22, 16, 26, 10, 20, 14, 8, 12]):
         s.add(f'<rect x="{64 + i * 6.6:.1f}" y="{156 - hgt / 2}" width="3.6" height="{hgt}" rx="1.8" fill="{acc}"'
