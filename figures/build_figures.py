@@ -291,7 +291,7 @@ def www(t, sid):
 
     # the right side: apps, people, and what changed ----------------------------------------
     X0 = 298
-    s.text(X0, 22, f'<tspan font-weight="700" fill="{al}">80%</tspan> of apps (40 of 50) ask for too much', raw=True, a=an(("fade", 1.2, .6)))
+    s.text(X0, 22, f'<tspan font-weight="700" fill="{al}">80%</tspan> of apps (40 of 50) ask for too much', raw=True, a=an(("fade", 2.45, .6)))
     over = sorted(range(50), key=lambda k: (k * 37) % 50)[:40]
     for k in range(50):
         x, y = X0 + (k % 25) * 16.4, 34 + (k // 25) * 16
@@ -320,8 +320,8 @@ def www(t, sid):
         s.add(f'<g{an(("rise", 7.1 + j * .07, .5))}><rect x="{x}" y="222" width="{w}" height="24" rx="12" fill="none" stroke="{soft}" stroke-width="1.3"/>'
               f'<text x="{x + w / 2}" y="239" font-size="14" font-weight="700" fill="{gray}" text-anchor="middle">{label}</text></g>')
         c = al if j == 0 else acc
-        s.add(f'<g{an(("pop", on, .45))}><rect x="{x}" y="222" width="{w}" height="24" rx="12" fill="{c}"/>'
-              f'<text x="{x + w / 2}" y="239" font-size="14" font-weight="700" fill="{t["on"]}" text-anchor="middle">{label}</text></g>')
+        s.add(f'<g{an(("pop", on, .45))}><rect x="{x}" y="222" width="{w}" height="24" rx="12" fill="{c}"/></g>')
+        s.text(x + w / 2, 239, label, 14, 700, t["on"], "middle", a=an(("fade", on + .25, .3)))
         if j:
             s.path(f"M{stages[j - 1][0] + stages[j - 1][1] + 2},234 H{x - 2}", on - .3, .3, soft, 1.5)
     BX, BW = 362, 250
@@ -476,8 +476,8 @@ def icwsm(t, sid):
           f'<path d="M{BX0},36 V282" stroke="{acc}" stroke-width="2.5"/>'
           f'<rect x="{BX0 - 22}" y="26" width="44" height="21" rx="10.5" fill="{acc}"/>'
           f'<text x="{BX0}" y="41" font-size="13" font-weight="700" fill="{t["on"]}" text-anchor="middle">LLM</text></g>')
-    s.text(8, 308, "An LLM reads each video and sorts the feed. The", fill=gray, a=an(("fade", 2.6, .6)))
-    s.text(8, 326, "red ones promise more than the video shows.", fill=gray, a=an(("fade", 2.67, .6)))
+    s.text(8, 308, "An LLM reads each video and sorts the feed.", fill=gray, a=an(("fade", B0 + .1, .6)))
+    s.text(8, 326, "The red ones promise more than the video shows.", fill=gray, a=an(("fade", hit(COLS[1] + TW / 2) + .3, .6)))
 
     s.divider(482, 0.8)
 
@@ -578,10 +578,10 @@ def safemas(t):
           f'<text x="430" y="{T[1] + 82}" font-size="14" font-weight="700" fill="{al}" text-anchor="middle">Harmful write</text></g>')
     s.ring(f'<rect x="380" y="{T[1] + 62}" width="100" height="30" rx="15" fill="none" stroke="{al}" stroke-width="2"/>', 9.4, 12.8)
     s.token(eT + f" L{T[0]},{T[1] + 60}", 12.0, 1.1, al, 3.4, loop=4.8)
-    s.text(248, 284, "A payload can travel through a", fill=gray, a=an(("fade", 7.1, .6)))
-    s.text(248, 302, "record to the target. A tampered", fill=gray, a=an(("fade", 7.17, .6)))
-    s.text(248, 320, "orchestrator message goes", fill=gray, a=an(("fade", 9.3, .6)))
-    s.text(248, 338, "straight to it, and works best.", fill=gray, a=an(("fade", 9.37, .6)))
+    s.text(248, 284, "A payload can travel through a", fill=gray, a=an(("fade", 6.0, .6)))
+    s.text(248, 302, "record to the target.", fill=gray, a=an(("fade", 6.07, .6)))
+    s.text(248, 320, "A tampered orchestrator message", fill=gray, a=an(("fade", 8.1, .6)))
+    s.text(248, 338, "goes straight to it, and works best.", fill=gray, a=an(("fade", 8.17, .6)))
 
     s.divider(490, 9.0)
 
@@ -641,9 +641,15 @@ def aio(t, sid):
     s.add(f'<g{an(("rise", .3, .7))}><rect x="8" y="44" width="184" height="34" rx="17" fill="{t["bg"]}" stroke="{line}" stroke-width="1.6"/></g>')
     s.add(icon("search", 21, 53, line, an(("fade", .4, .5))))
     s.text(43, 66, "3d night light", 15, a=an(("fade", .45, .2)))
-    s.add(f'<rect x="41" y="49" width="146" height="24" fill="{t["bg"]}" opacity="0"'
-          f' class="a" style="transform-origin:100% 50%;animation:wipe 1.1s steps(14) .55s both"/>')
-    s.add(f'<path d="M140,54 V70" stroke="{acc}" stroke-width="1.6" opacity="0" style="animation:blink 1s step-end 1.65s 3"/>')
+    # where each letter of "3d night light" ends, in px at 15 px (Arial and its metric twins)
+    ends = [8.3, 16.7, 20.9, 29.2, 32.5, 40.9, 49.2, 53.4, 57.6, 60.9, 64.2, 72.6, 80.9, 85.1]
+    QW = ends[-1] + 3
+    steps = "".join(f"{i * 100 / len(ends):.2f}%{{transform:scaleX({1 - (2 + e) / QW:.4f})}}" for i, e in enumerate(ends))
+    s.css.append(f"@keyframes type{{0%{{opacity:1;transform:scaleX(1)}}{steps}100%{{opacity:1;transform:scaleX(0)}}}}")
+    s.add(f'<rect x="41" y="49" width="{QW}" height="24" fill="{t["bg"]}" opacity="0"'
+          f' class="a" style="transform-origin:100% 50%;animation:type 1.1s step-end .55s both"/>')
+    cx = 43 + ends[-1] + 2.5
+    s.add(f'<path d="M{cx},54 V70" stroke="{acc}" stroke-width="1.6" opacity="0" style="animation:blink 1s step-end 1.65s 3"/>')
     s.text(8, 100, "factual to commercial", fill=gray, a=an(("fade", 1.75, .6)))
     s.add(icon("desktop", 8, 116, line, an(("pop", 2.0, .55))))
     s.add(icon("mobile", 62, 116, line, an(("pop", 2.12, .55))))
@@ -719,9 +725,9 @@ def aio(t, sid):
         s.add(f'<g{an(("pop", 10.15 + j * .15, .5))}><text x="{542 + v * 1.3:.1f}" y="{y + 35}" font-size="{20 if j == 0 else 16}" '
               f'font-weight="700" fill="{acc if j == 0 else gray}">{v}%</text></g>')
     s.text(536, 228, f'<tspan font-weight="700" fill="{acc}">1 in 10</tspan> AI Overviews', raw=True, a=an(("fade", 10.6, .6)))
-    s.text(536, 246, "carried an ad, and under 1%", fill=gray, a=an(("fade", 10.67, .6)))
-    s.text(536, 264, "of those ads reached the", fill=gray, a=an(("fade", 10.74, .6)))
-    s.text(536, 282, "first screen", fill=gray, a=an(("fade", 10.81, .6)))
+    s.text(536, 246, "carried an ad, and under", fill=gray, a=an(("fade", 10.67, .6)))
+    s.text(536, 264, "1% of those ads reached", fill=gray, a=an(("fade", 10.74, .6)))
+    s.text(536, 282, "the first screen", fill=gray, a=an(("fade", 10.81, .6)))
     s.text(536, 318, "40,268 pages released", fill=gray, a=an(("fade", 11.0, .6)))
     return s
 

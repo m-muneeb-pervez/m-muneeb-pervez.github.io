@@ -36,7 +36,7 @@ window.addEventListener('beforeprint', () => {
 })
 
 // The paper figures are short animations (see figures/build_figures.py). An image plays once,
-// when it loads, so play each figure again from the start whenever it comes into view.
+// when it loads, so play each figure again from the start when the reader gets to it.
 // Visitors who ask for reduced motion keep the still, finished figure.
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 const figureText = new Map()
@@ -65,14 +65,35 @@ async function replayFigure(img) {
   }
 }
 
+// A figure plays when most of it is on screen, so the reader sees each step as it happens.
+// It plays again only after it has left the screen completely: scrolling a little while
+// reading never restarts it halfway through. Opening a paper's Details loads its figure,
+// which starts playing by itself; if that happened a moment ago, it is not restarted.
+const loadedAt = new WeakMap()
+const shown = new WeakSet()
+
+document.querySelectorAll('.figure img').forEach((img) => {
+  img.addEventListener('load', () => {
+    if (!img.src.startsWith('blob:')) loadedAt.set(img, performance.now())
+  })
+})
+
 if ('IntersectionObserver' in window) {
   const watcher = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting && !reduceMotion.matches) replayFigure(entry.target)
+        const img = entry.target
+        if (entry.intersectionRatio >= 0.6) {
+          if (shown.has(img)) continue
+          shown.add(img)
+          const fresh = performance.now() - (loadedAt.get(img) ?? -Infinity) < 1200
+          if (!fresh && !reduceMotion.matches) replayFigure(img)
+        } else if (!entry.isIntersecting) {
+          shown.delete(img)
+        }
       }
     },
-    { threshold: 0.35 },
+    { threshold: [0, 0.6] },
   )
   document.querySelectorAll('.figure img').forEach((img) => watcher.observe(img))
 }
