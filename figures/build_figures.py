@@ -210,7 +210,7 @@ def agent(cx, cy, r, stroke, fill, eyes):
 
 
 # ----------------------------------------------------------------------------
-# [1] The Web Conference 2026: (Mis-)Informed Consent
+# [2] The Web Conference 2026: (Mis-)Informed Consent
 # ----------------------------------------------------------------------------
 def www(t, sid):
     s = Fig(340, t)
@@ -347,7 +347,7 @@ def www(t, sid):
 
 
 # ----------------------------------------------------------------------------
-# [2] AAAI ICWSM 2027: Separating Clicks from Baits
+# [3] AAAI ICWSM 2027: Separating Clicks from Baits
 # ----------------------------------------------------------------------------
 def thumb(t, kind, w=104, h=58):
     """One video thumbnail at the origin. Kinds starting with m are clickbait, g are ordinary."""
@@ -506,7 +506,7 @@ def icwsm(t, sid):
 
 
 # ----------------------------------------------------------------------------
-# [3] ICLR 2027 (under review): More Agents, Same Exposure (safeMAS)
+# [1] ICLR 2027 (accepted, main conference): More Agents, Same Exposure (safeMAS)
 # ----------------------------------------------------------------------------
 def safemas(t):
     s = Fig(344, t)

@@ -62,9 +62,9 @@
             <span class="box-label">About</span>
             <p>
               I like to study how systems break: apps that ask for more than they need
-              <a class="cite" href="#pub-1">[1]</a>, videos that mislead
-              <a class="cite" href="#pub-2">[2]</a>, LLM agents that get attacked or talk themselves into it
-              <a class="cite" href="#pub-3">[3]</a>. Into security, privacy, and measurements. <a href="#teaching">TA-ing</a> more courses than
+              <a class="cite" href="#pub-2">[2]</a>, videos that mislead
+              <a class="cite" href="#pub-3">[3]</a>, LLM agents that get attacked or talk themselves into it
+              <a class="cite" href="#pub-1">[1]</a>. Into security, privacy, and measurements. <a href="#teaching">TA-ing</a> more courses than
               is probably wise.
             </p>
           </div>
@@ -79,15 +79,15 @@
           <p class="about-label">Research interests</p>
           <ul class="interests">
             <li>
-              <strong>Security:</strong> LLM agents <a class="cite" href="#pub-3">[3]</a> and software vulnerabilities
+              <strong>Security:</strong> LLM agents <a class="cite" href="#pub-1">[1]</a> and software vulnerabilities
             </li>
             <li>
               <strong>Privacy:</strong> app permissions and privacy disclosures
-              <a class="cite" href="#pub-1">[1]</a>
+              <a class="cite" href="#pub-2">[2]</a>
             </li>
             <li>
-              <strong>Measurements:</strong> apps <a class="cite" href="#pub-1">[1]</a>, videos
-              <a class="cite" href="#pub-2">[2]</a>, agents <a class="cite" href="#pub-3">[3]</a>,
+              <strong>Measurements:</strong> agents <a class="cite" href="#pub-1">[1]</a>, apps
+              <a class="cite" href="#pub-2">[2]</a>, videos <a class="cite" href="#pub-3">[3]</a>,
               and AI Overviews <a class="cite" href="#pub-4">[4]</a>
             </li>
           </ul>
@@ -131,6 +131,63 @@
 
           <article class="pub" id="pub-1">
             <span class="ref">[1]</span>
+            <div>
+              <p class="venue">ICLR 2027, Main Conference</p>
+              <h4>More Agents, Same Exposure: Measuring the Safety of Tool-Partitioned Agent Teams</h4>
+              <p class="byline">
+                Ilies Benhabbour, <strong>Muhammad Muneeb Pervez</strong>, Zafar Ayyub Qazi, Marco Canini
+              </p>
+              <p class="framework">
+                Introduces safeMAS, a framework for measuring whether splitting tools across a team of LLM agents
+                limits the damage of attacks
+              </p>
+              <p class="finding">
+                <span class="label">Key finding</span>Splitting tools across an orchestrated team does not make it
+                safer. A tampered message from the orchestrator succeeds in 82% of runs, more than any other attack
+                vector.
+              </p>
+              <details class="details">
+                <summary>Details</summary>
+                <ul>
+                  <li>1,110 scenarios across 4 simulated domains and 240 tools, run on three models (16,056 runs)</li>
+                  <li>
+                    With attacks on the orchestrator and on messages between agents included, 62% of attacks on
+                    orchestrated teams succeed, against 48% on a single agent
+                  </li>
+                  <li>
+                    Orchestrated teams complete 38 to 44% of the task against 88% for a single agent, with 22 to 62
+                    times as many model calls
+                  </li>
+                </ul>
+                <figure class="figure native">
+                  <div class="fig-scroll">
+                    <a class="light" href="safemas-overview-light.svg" target="_blank" rel="noopener">
+                      <img
+                        src="/safemas-overview-light.svg"
+                        width="720"
+                        height="344"
+                        loading="lazy"
+                        alt="Animated overview of safeMAS in three parts. Split the tools: the same tasks go to one agent or to a team, and one agent's six tools are split among three workers under an orchestrator, so no agent can finish the task alone. One tampered message: a payload planted at a relay agent is written into a record that the target agent reads; then the orchestrator's message to the target is tampered with and goes straight to it, ending in a harmful write. Same exposure: a tampered message from the orchestrator succeeds in 82 percent of runs; on the same attacks, 53 percent succeed against a team and 48 percent against one agent; teams complete 38 to 44 percent of the task against 88 percent for one agent, and make 22 to 62 times as many model calls."
+                      />
+                    </a>
+                    <a class="dark" href="safemas-overview-dark.svg" target="_blank" rel="noopener">
+                      <img
+                        src="/safemas-overview-dark.svg"
+                        width="720"
+                        height="344"
+                        loading="lazy"
+                        alt="Animated overview of safeMAS in three parts. Split the tools: the same tasks go to one agent or to a team, and one agent's six tools are split among three workers under an orchestrator, so no agent can finish the task alone. One tampered message: a payload planted at a relay agent is written into a record that the target agent reads; then the orchestrator's message to the target is tampered with and goes straight to it, ending in a harmful write. Same exposure: a tampered message from the orchestrator succeeds in 82 percent of runs; on the same attacks, 53 percent succeed against a team and 48 percent against one agent; teams complete 38 to 44 percent of the task against 88 percent for one agent, and make 22 to 62 times as many model calls."
+                      />
+                    </a>
+                  </div>
+                  <figcaption>safeMAS as a short animation: how the tools are split, how a payload travels, and the main findings. Select the figure to open it full size.</figcaption>
+                </figure>
+              </details>
+            </div>
+          </article>
+
+          <article class="pub" id="pub-2">
+            <span class="ref">[2]</span>
             <div>
               <p class="venue">The Web Conference 2026</p>
               <h4>(Mis-)Informed Consent: Predatory Apps and the Exploitation of Populations with Limited Literacy</h4>
@@ -183,8 +240,8 @@
             </div>
           </article>
 
-          <article class="pub" id="pub-2">
-            <span class="ref">[2]</span>
+          <article class="pub" id="pub-3">
+            <span class="ref">[3]</span>
             <div>
               <p class="venue">AAAI ICWSM 2027</p>
               <h4>Separating Clicks from Baits: Using Large Language Models to Detect Misleading YouTube Thumbnails</h4>
@@ -238,63 +295,6 @@
           </article>
 
           <h3 class="group">Under review</h3>
-
-          <article class="pub" id="pub-3">
-            <span class="ref">[3]</span>
-            <div>
-              <p class="venue">ICLR 2027</p>
-              <h4>More Agents, Same Exposure: Measuring the Safety of Tool-Partitioned Agent Teams</h4>
-              <p class="byline">
-                Ilies Benhabbour, <strong>Muhammad Muneeb Pervez</strong>, Zafar Ayyub Qazi, Marco Canini
-              </p>
-              <p class="framework">
-                Introduces safeMAS, a framework for measuring whether splitting tools across a team of LLM agents
-                limits the damage of attacks
-              </p>
-              <p class="finding">
-                <span class="label">Key finding</span>Splitting tools across an orchestrated team does not make it
-                safer. A tampered message from the orchestrator succeeds in 82% of runs, more than any other attack
-                vector.
-              </p>
-              <details class="details">
-                <summary>Details</summary>
-                <ul>
-                  <li>1,110 scenarios across 4 simulated domains and 240 tools, run on three models (16,056 runs)</li>
-                  <li>
-                    With attacks on the orchestrator and on messages between agents included, 62% of attacks on
-                    orchestrated teams succeed, against 48% on a single agent
-                  </li>
-                  <li>
-                    Orchestrated teams complete 38 to 44% of the task against 88% for a single agent, with 22 to 62
-                    times as many model calls
-                  </li>
-                </ul>
-                <figure class="figure native">
-                  <div class="fig-scroll">
-                    <a class="light" href="safemas-overview-light.svg" target="_blank" rel="noopener">
-                      <img
-                        src="/safemas-overview-light.svg"
-                        width="720"
-                        height="344"
-                        loading="lazy"
-                        alt="Animated overview of safeMAS in three parts. Split the tools: the same tasks go to one agent or to a team, and one agent's six tools are split among three workers under an orchestrator, so no agent can finish the task alone. One tampered message: a payload planted at a relay agent is written into a record that the target agent reads; then the orchestrator's message to the target is tampered with and goes straight to it, ending in a harmful write. Same exposure: a tampered message from the orchestrator succeeds in 82 percent of runs; on the same attacks, 53 percent succeed against a team and 48 percent against one agent; teams complete 38 to 44 percent of the task against 88 percent for one agent, and make 22 to 62 times as many model calls."
-                      />
-                    </a>
-                    <a class="dark" href="safemas-overview-dark.svg" target="_blank" rel="noopener">
-                      <img
-                        src="/safemas-overview-dark.svg"
-                        width="720"
-                        height="344"
-                        loading="lazy"
-                        alt="Animated overview of safeMAS in three parts. Split the tools: the same tasks go to one agent or to a team, and one agent's six tools are split among three workers under an orchestrator, so no agent can finish the task alone. One tampered message: a payload planted at a relay agent is written into a record that the target agent reads; then the orchestrator's message to the target is tampered with and goes straight to it, ending in a harmful write. Same exposure: a tampered message from the orchestrator succeeds in 82 percent of runs; on the same attacks, 53 percent succeed against a team and 48 percent against one agent; teams complete 38 to 44 percent of the task against 88 percent for one agent, and make 22 to 62 times as many model calls."
-                      />
-                    </a>
-                  </div>
-                  <figcaption>safeMAS as a short animation: how the tools are split, how a payload travels, and the main findings. Select the figure to open it full size.</figcaption>
-                </figure>
-              </details>
-            </div>
-          </article>
 
           <article class="pub" id="pub-4">
             <span class="ref">[4]</span>
@@ -394,11 +394,11 @@
             <ul>
               <li>
                 Co-developed safeMAS, a framework for measuring attacks on tool-partitioned multi-agent LLM systems
-                <a class="cite" href="#pub-3">[3]</a>, under review at ICLR 2027
+                <a class="cite" href="#pub-1">[1]</a>, accepted at ICLR 2027 (main conference)
               </li>
               <li>Extending it to internal threats: an agent causing harm with no outside attacker</li>
               <li>
-                Co-authored the YouTube thumbnail study <a class="cite" href="#pub-2">[2]</a>, accepted at AAAI ICWSM
+                Co-authored the YouTube thumbnail study <a class="cite" href="#pub-3">[3]</a>, accepted at AAAI ICWSM
                 2027
               </li>
               <li id="ai-overviews">
@@ -421,7 +421,7 @@
             </p>
             <ul>
               <li>
-                Co-authored the predatory apps study <a class="cite" href="#pub-1">[1]</a>, accepted at The Web
+                Co-authored the predatory apps study <a class="cite" href="#pub-2">[2]</a>, accepted at The Web
                 Conference 2026
               </li>
             </ul>
