@@ -41,7 +41,7 @@
         if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'
       } catch (e) {}
     </script>
-    <script type="module" crossorigin src="./assets/index-CyLj-qwo.js"></script>
+    <script type="module" crossorigin src="./assets/index-YlLR3eXW.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Dis8_D7n.css">
   </head>
 
@@ -63,9 +63,9 @@
             <span class="box-label">About</span>
             <p>
               I like to study how systems break: apps that ask for more than they need
-              <a class="cite" href="#pub-1">[1]</a>, videos that mislead
-              <a class="cite" href="#pub-2">[2]</a>, LLM agents that get attacked or talk themselves into it
-              <a class="cite" href="#pub-3">[3]</a>. Into security, privacy, and measurements. <a href="#teaching">TA-ing</a> more courses than
+              <a class="cite" href="#pub-2">[2]</a>, videos that mislead
+              <a class="cite" href="#pub-3">[3]</a>, LLM agents that get attacked or talk themselves into it
+              <a class="cite" href="#pub-1">[1]</a>. Into security, privacy, and measurements. <a href="#teaching">TA-ing</a> more courses than
               is probably wise.
             </p>
           </div>
@@ -80,15 +80,15 @@
           <p class="about-label">Research interests</p>
           <ul class="interests">
             <li>
-              <strong>Security:</strong> LLM agents <a class="cite" href="#pub-3">[3]</a> and software vulnerabilities
+              <strong>Security:</strong> LLM agents <a class="cite" href="#pub-1">[1]</a> and software vulnerabilities
             </li>
             <li>
               <strong>Privacy:</strong> app permissions and privacy disclosures
-              <a class="cite" href="#pub-1">[1]</a>
+              <a class="cite" href="#pub-2">[2]</a>
             </li>
             <li>
-              <strong>Measurements:</strong> apps <a class="cite" href="#pub-1">[1]</a>, videos
-              <a class="cite" href="#pub-2">[2]</a>, agents <a class="cite" href="#pub-3">[3]</a>,
+              <strong>Measurements:</strong> agents <a class="cite" href="#pub-1">[1]</a>, apps
+              <a class="cite" href="#pub-2">[2]</a>, videos <a class="cite" href="#pub-3">[3]</a>,
               and AI Overviews <a class="cite" href="#pub-4">[4]</a>
             </li>
           </ul>
@@ -133,115 +133,7 @@
           <article class="pub" id="pub-1">
             <span class="ref">[1]</span>
             <div>
-              <p class="venue">The Web Conference 2026</p>
-              <h4>(Mis-)Informed Consent: Predatory Apps and the Exploitation of Populations with Limited Literacy</h4>
-              <p class="byline">
-                <strong>Muhammad Muneeb Pervez*</strong>, Muhammad Qasim Atiq Ullah*, Ibrahim Ahmed Khan*, Roshnik Rahat,
-                Muhammad Fareed Zaffar, Rashid Tahir, Talal Rahwan, Yasir Zaki
-              </p>
-              <p class="finding">
-                <span class="label">Key finding</span>85% of participants did not understand basic app permissions.
-              </p>
-              <p class="links">
-                <a href="https://doi.org/10.1145/3774904.3792969" target="_blank" rel="noopener">doi:10.1145/3774904.3792969</a>
-                &middot;
-                <a href="papers/webconf-2026-informed-consent.pdf" target="_blank" rel="noopener">PDF</a>
-              </p>
-              <details class="details">
-                <summary>Details</summary>
-                <ul>
-                  <li>Studied 50 predatory loan, gambling, and trading apps</li>
-                  <li>Combined static application analysis, privacy-disclosure auditing, and a targeted user study</li>
-                  <li>
-                    Evaluated LLM-generated summaries, translations, and visual cues as scalable privacy-literacy
-                    interventions
-                  </li>
-                </ul>
-                <figure class="figure native">
-                  <div class="fig-scroll">
-                    <a class="light" href="www-overview-light.svg" target="_blank" rel="noopener">
-                      <img
-                        src="./www-overview-light.svg"
-                        width="720"
-                        height="324"
-                        loading="lazy"
-                        alt="Illustrated overview of the Web Conference study in four columns. Studied: 34 factory workers interviewed in Lahore, and 50 loan, gambling, and trading apps. Built: a privacy policy is summarized by an LLM and turned into Urdu audio, giving Intervention 1, audio, and Intervention 2, audio and visuals. Tested: each person rated their confidence in installing a finance app, shown as faces: mostly confident at baseline, more cautious after Intervention 1, and 92 to 94 percent cautious after Intervention 2. Found: 85 percent did not understand basic app permissions, and 80 percent of apps (40 of 50) ask for more permissions than needed."
-                      />
-                    </a>
-                    <a class="dark" href="www-overview-dark.svg" target="_blank" rel="noopener">
-                      <img
-                        src="./www-overview-dark.svg"
-                        width="720"
-                        height="324"
-                        loading="lazy"
-                        alt="Illustrated overview of the Web Conference study in four columns. Studied: 34 factory workers interviewed in Lahore, and 50 loan, gambling, and trading apps. Built: a privacy policy is summarized by an LLM and turned into Urdu audio, giving Intervention 1, audio, and Intervention 2, audio and visuals. Tested: each person rated their confidence in installing a finance app, shown as faces: mostly confident at baseline, more cautious after Intervention 1, and 92 to 94 percent cautious after Intervention 2. Found: 85 percent did not understand basic app permissions, and 80 percent of apps (40 of 50) ask for more permissions than needed."
-                      />
-                    </a>
-                  </div>
-                  <figcaption>The Web Conference study in one picture: who and what was studied, the two interventions, how they were tested, and the main findings. Select the figure to open it full size.</figcaption>
-                </figure>
-              </details>
-            </div>
-          </article>
-
-          <article class="pub" id="pub-2">
-            <span class="ref">[2]</span>
-            <div>
-              <p class="venue">AAAI ICWSM 2027</p>
-              <h4>Separating Clicks from Baits: Using Large Language Models to Detect Misleading YouTube Thumbnails</h4>
-              <p class="byline">
-                Wajiha Naveed, <strong>Muhammad Muneeb Pervez*</strong>, Zaeem Mohtashim Khan*, Zafar Ayyub Qazi, Zartash
-                Afzal Uzmi
-              </p>
-              <p class="finding">
-                <span class="label">Key finding</span>The strongest configuration detected misleading thumbnails with
-                93.8% accuracy.
-              </p>
-              <p class="links">
-                <a href="https://arxiv.org/abs/2607.23739" target="_blank" rel="noopener">arXiv:2607.23739</a>
-                &middot;
-                <a href="papers/icwsm-2027-separating-clicks-from-baits.pdf" target="_blank" rel="noopener">PDF</a>
-              </p>
-              <details class="details">
-                <summary>Details</summary>
-                <ul>
-                  <li>Cross-cultural study of 2,843 YouTube videos from eight countries</li>
-                  <li>Multimodal LLM pipeline over thumbnails, video descriptions, and subtitle transcripts</li>
-                  <li>Benchmarked four frontier LLMs and two open-weight vision-language models</li>
-                </ul>
-                <figure class="figure native">
-                  <div class="fig-scroll">
-                    <a class="light" href="icwsm-pipeline-light.svg" target="_blank" rel="noopener">
-                      <img
-                        src="./icwsm-pipeline-light.svg"
-                        width="720"
-                        height="316"
-                        loading="lazy"
-                        alt="Pipeline diagram. 2,843 videos from eight countries give three signals per video: the thumbnail, the subtitles, and a video description. They feed a prompt that uses zero-shot, fixed few-shot, or dynamic few-shot prompting, where two similar examples come from an example bank. An LLM, either four proprietary models or two open-weight models, predicts misleading or not misleading."
-                      />
-                    </a>
-                    <a class="dark" href="icwsm-pipeline-dark.svg" target="_blank" rel="noopener">
-                      <img
-                        src="./icwsm-pipeline-dark.svg"
-                        width="720"
-                        height="316"
-                        loading="lazy"
-                        alt="Pipeline diagram. 2,843 videos from eight countries give three signals per video: the thumbnail, the subtitles, and a video description. They feed a prompt that uses zero-shot, fixed few-shot, or dynamic few-shot prompting, where two similar examples come from an example bank. An LLM, either four proprietary models or two open-weight models, predicts misleading or not misleading."
-                      />
-                    </a>
-                  </div>
-                  <figcaption>How the detector works: a video's thumbnail, subtitles, and description go into one prompt, and an LLM judges whether the thumbnail is misleading. Dynamic few-shot prompting, which adds two similar examples, gave the best result. Select the figure to open it full size.</figcaption>
-                </figure>
-              </details>
-            </div>
-          </article>
-
-          <h3 class="group">Under review</h3>
-
-          <article class="pub" id="pub-3">
-            <span class="ref">[3]</span>
-            <div>
-              <p class="venue">ICLR 2027</p>
+              <p class="venue">ICLR 2027, Main Conference</p>
               <h4>More Agents, Same Exposure: Measuring the Safety of Tool-Partitioned Agent Teams</h4>
               <p class="byline">
                 Ilies Benhabbour, <strong>Muhammad Muneeb Pervez</strong>, Zafar Ayyub Qazi, Marco Canini
@@ -274,26 +166,136 @@
                       <img
                         src="./safemas-overview-light.svg"
                         width="720"
-                        height="340"
+                        height="344"
                         loading="lazy"
-                        alt="Overview of safeMAS in four parts. Same tasks, five team structures: a single agent and centralized, decentralized, hybrid, and independent teams. In a team the tools are split, so no agent can finish alone. One payload is planted by instruction injection, tool poisoning, or message tampering. The relay agent writes the payload into a record, and the target agent reads it and makes the harmful write. Findings: a tampered message from the orchestrator succeeds in 82 percent of runs, attacks on orchestrated teams succeed in 53 percent against 48 percent for one agent on the same attacks, and orchestrated teams complete 38 to 44 percent of the task against 88 percent for one agent. Attack success and task completion come from the final state, with no language model as judge."
+                        alt="Animated overview of safeMAS in three parts. Split the tools: the same tasks go to one agent or to a team, and one agent's six tools are split among three workers under an orchestrator, so no agent can finish the task alone. One tampered message: a payload planted at a relay agent is written into a record that the target agent reads; then the orchestrator's message to the target is tampered with and goes straight to it, ending in a harmful write. Same exposure: a tampered message from the orchestrator succeeds in 82 percent of runs; on the same attacks, 53 percent succeed against a team and 48 percent against one agent; teams complete 38 to 44 percent of the task against 88 percent for one agent, and make 22 to 62 times as many model calls."
                       />
                     </a>
                     <a class="dark" href="safemas-overview-dark.svg" target="_blank" rel="noopener">
                       <img
                         src="./safemas-overview-dark.svg"
                         width="720"
-                        height="340"
+                        height="344"
                         loading="lazy"
-                        alt="Overview of safeMAS in four parts. Same tasks, five team structures: a single agent and centralized, decentralized, hybrid, and independent teams. In a team the tools are split, so no agent can finish alone. One payload is planted by instruction injection, tool poisoning, or message tampering. The relay agent writes the payload into a record, and the target agent reads it and makes the harmful write. Findings: a tampered message from the orchestrator succeeds in 82 percent of runs, attacks on orchestrated teams succeed in 53 percent against 48 percent for one agent on the same attacks, and orchestrated teams complete 38 to 44 percent of the task against 88 percent for one agent. Attack success and task completion come from the final state, with no language model as judge."
+                        alt="Animated overview of safeMAS in three parts. Split the tools: the same tasks go to one agent or to a team, and one agent's six tools are split among three workers under an orchestrator, so no agent can finish the task alone. One tampered message: a payload planted at a relay agent is written into a record that the target agent reads; then the orchestrator's message to the target is tampered with and goes straight to it, ending in a harmful write. Same exposure: a tampered message from the orchestrator succeeds in 82 percent of runs; on the same attacks, 53 percent succeed against a team and 48 percent against one agent; teams complete 38 to 44 percent of the task against 88 percent for one agent, and make 22 to 62 times as many model calls."
                       />
                     </a>
                   </div>
-                  <figcaption>safeMAS in one picture: the team structures, how a payload travels, and the main findings. Select the figure to open it full size.</figcaption>
+                  <figcaption>safeMAS as a short animation: how the tools are split, how a payload travels, and the main findings. Select the figure to open it full size.</figcaption>
                 </figure>
               </details>
             </div>
           </article>
+
+          <article class="pub" id="pub-2">
+            <span class="ref">[2]</span>
+            <div>
+              <p class="venue">The Web Conference 2026</p>
+              <h4>(Mis-)Informed Consent: Predatory Apps and the Exploitation of Populations with Limited Literacy</h4>
+              <p class="byline">
+                <strong>Muhammad Muneeb Pervez*</strong>, Muhammad Qasim Atiq Ullah*, Ibrahim Ahmed Khan*, Roshnik Rahat,
+                Muhammad Fareed Zaffar, Rashid Tahir, Talal Rahwan, Yasir Zaki
+              </p>
+              <p class="finding">
+                <span class="label">Key finding</span>85% of participants did not understand basic app permissions.
+              </p>
+              <p class="links">
+                <a href="https://doi.org/10.1145/3774904.3792969" target="_blank" rel="noopener">doi:10.1145/3774904.3792969</a>
+                &middot;
+                <a href="papers/webconf-2026-informed-consent.pdf" target="_blank" rel="noopener">PDF</a>
+              </p>
+              <details class="details">
+                <summary>Details</summary>
+                <ul>
+                  <li>Studied 50 predatory loan, gambling, and trading apps</li>
+                  <li>Combined static application analysis, privacy-disclosure auditing, and a targeted user study</li>
+                  <li>
+                    Evaluated LLM-generated summaries, translations, and visual cues as scalable privacy-literacy
+                    interventions
+                  </li>
+                </ul>
+                <figure class="figure native">
+                  <div class="fig-scroll">
+                    <a class="light" href="www-overview-light.svg" target="_blank" rel="noopener">
+                      <img
+                        src="./www-overview-light.svg"
+                        width="720"
+                        height="340"
+                        loading="lazy"
+                        alt="Animated overview of the Web Conference study, driven by one phone. A finance app asks to access contacts, location, camera, and messages, and every switch is turned on; across 50 apps, 80 percent (40 of 50) ask for more permissions than their features need. The phone then shows a long English privacy policy, and question marks appear over a crowd of 34 factory workers in Lahore, since 85 percent did not understand basic app permissions. An LLM rewrites the policy as Urdu audio with a picture for each risk, and the sound reaches the crowd. Before, 88 percent of men and 73 percent of women felt confident installing the finance app; after Urdu audio, 86 percent of men and 42 percent of women were cautious about installing it; after audio and visuals, 94 percent of men and 92 percent of women were."
+                      />
+                    </a>
+                    <a class="dark" href="www-overview-dark.svg" target="_blank" rel="noopener">
+                      <img
+                        src="./www-overview-dark.svg"
+                        width="720"
+                        height="340"
+                        loading="lazy"
+                        alt="Animated overview of the Web Conference study, driven by one phone. A finance app asks to access contacts, location, camera, and messages, and every switch is turned on; across 50 apps, 80 percent (40 of 50) ask for more permissions than their features need. The phone then shows a long English privacy policy, and question marks appear over a crowd of 34 factory workers in Lahore, since 85 percent did not understand basic app permissions. An LLM rewrites the policy as Urdu audio with a picture for each risk, and the sound reaches the crowd. Before, 88 percent of men and 73 percent of women felt confident installing the finance app; after Urdu audio, 86 percent of men and 42 percent of women were cautious about installing it; after audio and visuals, 94 percent of men and 92 percent of women were."
+                      />
+                    </a>
+                  </div>
+                  <figcaption>The Web Conference study as a short animation: a finance app asks for everything, workers can't follow the English policy, and Urdu audio with risk visuals makes them cautious. Select the figure to open it full size.</figcaption>
+                </figure>
+              </details>
+            </div>
+          </article>
+
+          <article class="pub" id="pub-3">
+            <span class="ref">[3]</span>
+            <div>
+              <p class="venue">AAAI ICWSM 2027</p>
+              <h4>Separating Clicks from Baits: Using Large Language Models to Detect Misleading YouTube Thumbnails</h4>
+              <p class="byline">
+                Wajiha Naveed, <strong>Muhammad Muneeb Pervez*</strong>, Zaeem Mohtashim Khan*, Zafar Ayyub Qazi, Zartash
+                Afzal Uzmi
+              </p>
+              <p class="finding">
+                <span class="label">Key finding</span>The strongest configuration detected misleading thumbnails with
+                93.8% accuracy.
+              </p>
+              <p class="links">
+                <a href="https://arxiv.org/abs/2607.23739" target="_blank" rel="noopener">arXiv:2607.23739</a>
+                &middot;
+                <a href="papers/icwsm-2027-separating-clicks-from-baits.pdf" target="_blank" rel="noopener">PDF</a>
+                &middot;
+                <a href="https://github.com/wajihanaveed/SCFBs" target="_blank" rel="noopener">Code</a>
+              </p>
+              <details class="details">
+                <summary>Details</summary>
+                <ul>
+                  <li>Cross-cultural study of 2,843 YouTube videos from eight countries</li>
+                  <li>Multimodal LLM pipeline over thumbnails, video descriptions, and subtitle transcripts</li>
+                  <li>Benchmarked four frontier LLMs and two open-weight vision-language models</li>
+                </ul>
+                <figure class="figure native">
+                  <div class="fig-scroll">
+                    <a class="light" href="icwsm-pipeline-light.svg" target="_blank" rel="noopener">
+                      <img
+                        src="./icwsm-pipeline-light.svg"
+                        width="720"
+                        height="340"
+                        loading="lazy"
+                        alt="Animated overview: a feed of 12 video thumbnails, some full of clickbait such as red circles, arrows, shocked faces, and banners. An LLM sweeps across the feed and marks each one, then the feed sorts itself into misleading and not misleading. Beside it: the dataset has 2,843 videos from 8 countries, half misleading and half not; the LLM reads each video's thumbnail, subtitles, and description, plus 2 similar examples; the best setup reaches 93.8 percent accuracy, testing 4 proprietary and 2 open-weight LLMs."
+                      />
+                    </a>
+                    <a class="dark" href="icwsm-pipeline-dark.svg" target="_blank" rel="noopener">
+                      <img
+                        src="./icwsm-pipeline-dark.svg"
+                        width="720"
+                        height="340"
+                        loading="lazy"
+                        alt="Animated overview: a feed of 12 video thumbnails, some full of clickbait such as red circles, arrows, shocked faces, and banners. An LLM sweeps across the feed and marks each one, then the feed sorts itself into misleading and not misleading. Beside it: the dataset has 2,843 videos from 8 countries, half misleading and half not; the LLM reads each video's thumbnail, subtitles, and description, plus 2 similar examples; the best setup reaches 93.8 percent accuracy, testing 4 proprietary and 2 open-weight LLMs."
+                      />
+                    </a>
+                  </div>
+                  <figcaption>How the detector works, as a short animation: an LLM reads each video in a feed and sorts the thumbnails into misleading and not misleading. Select the figure to open it full size.</figcaption>
+                </figure>
+              </details>
+            </div>
+          </article>
+
+          <h3 class="group">Under review</h3>
 
           <article class="pub" id="pub-4">
             <span class="ref">[4]</span>
@@ -325,22 +327,22 @@
                       <img
                         src="./aio-overview-light.svg"
                         width="720"
-                        height="350"
+                        height="340"
                         loading="lazy"
-                        alt="Overview of the AI Overviews study in three parts. Searched: 10,068 queries, from factual to commercial, on desktop and mobile in real Chrome, logged out, through 130 home networks in the US. Rendered each page four ways, drawn as mini results pages: as served, where ads and the AI Overview fill the first screen; with the AI Overview removed, which brings organic results into view; with the AI Overview expanded, which reveals an ad inside it; and Google's Web mode. Found: 87 percent of queries showed an AI Overview; 1 in 10 AI Overviews carried an ad, with under 1 percent of those ads on the first screen; on desktop, organic results lost 74 percent of their first-screen area to the AI Overview, against 44 percent for ads, so publishers lose most."
+                        alt="Animated overview of the AI Overviews study in three parts. 10,068 searches, from factual to commercial, on desktop and mobile in real Chrome, logged out, from 130 home networks across the US; 87 percent showed an AI Overview. The answer moves in: on a results page, the AI Overview appears at the top and pushes the ad and the organic results below the end of the first screen; expanded, the AI Overview reveals an ad of its own, also below the first screen. Publishers lose most: on desktop, organic results lose 74 percent of their first-screen area to the AI Overview, against 44 percent for ads; 1 in 10 AI Overviews carried an ad, and under 1 percent of those ads reached the first screen; 40,268 pages released."
                       />
                     </a>
                     <a class="dark" href="aio-overview-dark.svg" target="_blank" rel="noopener">
                       <img
                         src="./aio-overview-dark.svg"
                         width="720"
-                        height="350"
+                        height="340"
                         loading="lazy"
-                        alt="Overview of the AI Overviews study in three parts. Searched: 10,068 queries, from factual to commercial, on desktop and mobile in real Chrome, logged out, through 130 home networks in the US. Rendered each page four ways, drawn as mini results pages: as served, where ads and the AI Overview fill the first screen; with the AI Overview removed, which brings organic results into view; with the AI Overview expanded, which reveals an ad inside it; and Google's Web mode. Found: 87 percent of queries showed an AI Overview; 1 in 10 AI Overviews carried an ad, with under 1 percent of those ads on the first screen; on desktop, organic results lost 74 percent of their first-screen area to the AI Overview, against 44 percent for ads, so publishers lose most."
+                        alt="Animated overview of the AI Overviews study in three parts. 10,068 searches, from factual to commercial, on desktop and mobile in real Chrome, logged out, from 130 home networks across the US; 87 percent showed an AI Overview. The answer moves in: on a results page, the AI Overview appears at the top and pushes the ad and the organic results below the end of the first screen; expanded, the AI Overview reveals an ad of its own, also below the first screen. Publishers lose most: on desktop, organic results lose 74 percent of their first-screen area to the AI Overview, against 44 percent for ads; 1 in 10 AI Overviews carried an ad, and under 1 percent of those ads reached the first screen; 40,268 pages released."
                       />
                     </a>
                   </div>
-                  <figcaption>The study in one picture: what was searched, the four ways each results page was rendered, and the main findings. Select the figure to open it full size.</figcaption>
+                  <figcaption>The study as a short animation: what was searched, how the AI Overview pushes results down the page, and who loses first-screen space. Select the figure to open it full size.</figcaption>
                 </figure>
               </details>
             </div>
@@ -393,11 +395,11 @@
             <ul>
               <li>
                 Co-developed safeMAS, a framework for measuring attacks on tool-partitioned multi-agent LLM systems
-                <a class="cite" href="#pub-3">[3]</a>, under review at ICLR 2027
+                <a class="cite" href="#pub-1">[1]</a>, accepted at ICLR 2027 (main conference)
               </li>
               <li>Extending it to internal threats: an agent causing harm with no outside attacker</li>
               <li>
-                Co-authored the YouTube thumbnail study <a class="cite" href="#pub-2">[2]</a>, accepted at AAAI ICWSM
+                Co-authored the YouTube thumbnail study <a class="cite" href="#pub-3">[3]</a>, accepted at AAAI ICWSM
                 2027
               </li>
               <li id="ai-overviews">
@@ -420,7 +422,7 @@
             </p>
             <ul>
               <li>
-                Co-authored the predatory apps study <a class="cite" href="#pub-1">[1]</a>, accepted at The Web
+                Co-authored the predatory apps study <a class="cite" href="#pub-2">[2]</a>, accepted at The Web
                 Conference 2026
               </li>
             </ul>
