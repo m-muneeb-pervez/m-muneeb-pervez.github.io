@@ -273,8 +273,19 @@ a:focus-visible {
   margin: 0 0 1.1rem;
 }
 
+.portrait {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait {
+    cursor: pointer; /* clicking the photo plays the decode again (src/photo-decode.js) */
+  }
+}
+
 .portrait img {
   display: block;
+  transition: opacity 0.55s ease;
   width: 100%;
   height: auto;
   aspect-ratio: 1;
@@ -1099,5 +1110,64 @@ details[open] summary {
 @media print {
   .home-logo {
     display: none;
+  }
+}
+
+/* Photo decode (src/photo-decode.js): the photo waits while the symbols settle, then fades in. */
+.decode-photo .portrait img {
+  opacity: 0;
+}
+
+.portrait canvas.decode {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  outline: 1px solid var(--rule);
+  outline-offset: 3px;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+
+.portrait canvas.decode.gone {
+  opacity: 0;
+}
+
+/* Theme switch (src/ink.js): ink spills from the switch and the page in its new theme rises out
+   of it. The browser's default crossfade is replaced by the ink's own animation. */
+.ink-switch::view-transition-old(root),
+.ink-switch::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.ink-switch::view-transition-new(root) {
+  clip-path: circle(0);
+}
+
+.ink-switch::view-transition-group(ink-spill),
+.ink-switch::view-transition-new(ink-spill) {
+  animation: none;
+}
+
+.ink-spill {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  pointer-events: none;
+  view-transition-name: ink-spill;
+}
+
+@media print {
+  .portrait canvas.decode,
+  .ink-spill {
+    display: none;
+  }
+
+  .decode-photo .portrait img {
+    opacity: 1;
   }
 }

@@ -40,7 +40,24 @@
       try {
         if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'
       } catch (e) {}
+      // The photo decodes from symbols once per visit (src/photo-decode.js). It stays hidden
+      // until then; the timer shows it anyway if the script never runs.
+      try {
+        if (!sessionStorage.getItem('photo-decoded') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          sessionStorage.setItem('photo-decoded', '1')
+          document.documentElement.classList.add('decode-photo')
+          setTimeout(function () {
+            document.documentElement.classList.remove('decode-photo')
+          }, 6000)
+        }
+      } catch (e) {}
     </script>
+    <style>
+      /* Hidden from the first paint while the photo decode plays (see the script above). */
+      .decode-photo .portrait img {
+        opacity: 0;
+      }
+    </style>
     <script type="module" src="/src/main.js"></script>
   </head>
 

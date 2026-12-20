@@ -2,8 +2,11 @@ import '@fontsource-variable/lora/wght.css'
 import '@fontsource-variable/lora/wght-italic.css'
 import './style.css'
 import { initAnalytics } from './analytics.js'
+import { inkSwitch } from './ink.js'
+import { decodePhoto } from './photo-decode.js'
 
 initAnalytics()
+decodePhoto()
 
 // Theme: light by default, dark only when the visitor switches it on.
 // The saved choice is applied before first paint by a small inline script in index.html.
@@ -20,7 +23,15 @@ setTheme(root.dataset.theme === 'dark')
 
 toggle?.addEventListener('click', () => {
   const dark = root.dataset.theme !== 'dark'
-  setTheme(dark)
+  // The ink is the new theme's background (see --bg in style.css), with a darker rim.
+  // A click while the ink is still spreading is ignored.
+  const switched = inkSwitch(
+    toggle.querySelector('.switch'),
+    () => setTheme(dark),
+    dark ? '#0f1115' : '#fbfbfc',
+    dark ? '#000000' : '#e2e5ec',
+  )
+  if (!switched) return
   try {
     localStorage.setItem('theme', dark ? 'dark' : 'light')
   } catch {
