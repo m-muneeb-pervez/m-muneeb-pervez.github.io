@@ -10,7 +10,7 @@ two with the dark-mode toggle (see .figure in src/style.css).
   www-overview      Web Conference: one phone drives the story; apps, people and what changed react to it
   icwsm-pipeline    ICWSM: an LLM sweeps a feed of thumbnails and sorts it into misleading and not
   safemas-overview  safeMAS: tools split across a team, one tampered message, same exposure
-  aio-overview      IMC: 10,068 searches, the AI Overview pushes results down, who loses space
+  aio-overview      ACM IMC: 10,068 searches, the AI Overview pushes results down, who loses space
 
 How the animation works
   * Plain CSS keyframes inside each SVG (plus SMIL for the small dots that travel along
@@ -611,7 +611,7 @@ def safemas(t):
 
 
 # ----------------------------------------------------------------------------
-# [4] IMC 2027 (under review): Making Room for the Answer (AI Overviews)
+# [4] ACM IMC 2027 (under review): Making Room for the Answer (AI Overviews)
 # ----------------------------------------------------------------------------
 def serp_lines(x, y, n, w, ink, soft):
     out = ""
