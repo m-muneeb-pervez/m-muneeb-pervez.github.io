@@ -210,7 +210,7 @@ def agent(cx, cy, r, stroke, fill, eyes):
 
 
 # ----------------------------------------------------------------------------
-# [2] The Web Conference 2026: (Mis-)Informed Consent
+# [2] The ACM Web Conference 2026: (Mis-)Informed Consent
 # ----------------------------------------------------------------------------
 def www(t, sid):
     s = Fig(340, t)
