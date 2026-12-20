@@ -4,9 +4,11 @@ import './style.css'
 import { initAnalytics } from './analytics.js'
 import { inkSwitch } from './ink.js'
 import { decodePhoto } from './photo-decode.js'
+import { glitchName } from './name-glitch.js'
 
 initAnalytics()
 decodePhoto()
+glitchName()
 
 // Theme: light by default, dark only when the visitor switches it on.
 // The saved choice is applied before first paint by a small inline script in index.html.

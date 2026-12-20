@@ -312,6 +312,53 @@ a:focus-visible {
   color: inherit;
 }
 
+/* Name glitch (src/name-glitch.js): clicking the name tears it apart for a moment. */
+.name a.glitching {
+  position: relative;
+  display: inline-block;
+}
+
+.name a.glitching .ng-text {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+}
+
+.name a.glitching .ng-layer,
+.name a.glitching .ng-slice {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.name a.glitching .ng-r,
+.name a.glitching .ng-c {
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.name a.glitching .ng-r {
+  color: var(--alert);
+}
+
+.name a.glitching .ng-c {
+  color: var(--cyan);
+}
+
+/* A slice covers its band of the name with the page colour and shows a shifted copy. */
+.name a.glitching .ng-slice {
+  z-index: 3;
+  left: -0.5em;
+  right: -0.5em;
+  padding-left: 0.5em;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+
 .role {
   margin: 0.6rem 0 0;
   color: var(--muted);
