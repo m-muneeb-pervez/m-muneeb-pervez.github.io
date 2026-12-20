@@ -279,7 +279,7 @@ a:focus-visible {
 
 @media (prefers-reduced-motion: no-preference) {
   .portrait {
-    cursor: pointer; /* clicking the photo plays the decode again (src/photo-decode.js) */
+    cursor: pointer; /* clicking the photo plays the decode (src/photo-decode.js) */
   }
 }
 

@@ -1,7 +1,6 @@
-// The first time the photo appears in a visit, it starts as a block of random symbols that
-// settle, cell by cell from the top down, into an ASCII rendering of the photo, which then
-// fades into the photo itself. index.html decides whether to play it (once per browser session,
-// never for reduced motion) by adding the class "decode-photo" before the page paints.
+// Clicking the photo turns it into a block of random symbols that settle, cell by cell from the
+// top down, into an ASCII rendering of the photo, which then fades back into the photo itself.
+// Visitors who ask for reduced motion keep the plain photo.
 
 const NOISE = '01<>/\\|{}[]()#$%&*+=?!@ABCDEFGHKMNPRSTVXYZ' // what the cells cycle through
 const RAMP = ' .:-=+*#%@' // from empty to dense
@@ -95,8 +94,6 @@ export function decodePhoto() {
   const reveal = () => root.classList.remove('decode-photo')
 
   const start = () => {
-    // The safety timer in index.html may already have shown the photo; then there is nothing to do.
-    if (!root.classList.contains('decode-photo')) return
     const size = img.getBoundingClientRect().width
     if (!size) return reveal()
 
@@ -147,17 +144,10 @@ export function decodePhoto() {
     requestAnimationFrame(frame)
   }
 
-  // Clicking the photo plays it again.
+  // Clicking the photo plays it.
   figure.addEventListener('click', () => {
     if (playing || reduceMotion.matches || !img.complete || !img.naturalWidth) return
     root.classList.add('decode-photo')
     start()
   })
-
-  if (!root.classList.contains('decode-photo')) return
-  if (img.complete && img.naturalWidth) start()
-  else {
-    img.addEventListener('load', start, { once: true })
-    img.addEventListener('error', reveal, { once: true })
-  }
 }
