@@ -40,9 +40,21 @@
       try {
         if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'
       } catch (e) {}
+      // The photo decodes from symbols once per visit (src/photo-decode.js). It stays hidden
+      // until then; the timer shows it anyway if the script never runs.
+      try {
+        if (!sessionStorage.getItem('photo-decoded') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          sessionStorage.setItem('photo-decoded', '1')
+          document.documentElement.classList.add('decode-photo')
+          setTimeout(function () {
+            document.documentElement.classList.remove('decode-photo')
+          }, 6000)
+        }
+      } catch (e) {}
     </script>
-    <script type="module" crossorigin src="./assets/index-YlLR3eXW.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dis8_D7n.css">
+    <style>.decode-photo .portrait img{opacity:0}</style>
+    <script type="module" crossorigin src="./assets/index-_v_9EN87.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-OTX9r5GP.css">
   </head>
 
   <body id="top">
