@@ -591,18 +591,19 @@ li > ul {
 }
 
 .venue {
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.3rem;
   color: var(--accent);
-  font-size: 0.74rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .pub h4 {
-  font-size: 1.12rem;
-  line-height: 1.35;
-  margin-bottom: 0.4rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.45rem;
 }
 
 .byline {
@@ -627,7 +628,7 @@ li > ul {
   margin: 0.85rem 0;
   padding: 0.15rem 0 0.15rem 0.9rem;
   border-left: 2px solid var(--accent);
-  font-size: 1.04rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.45;
 }
