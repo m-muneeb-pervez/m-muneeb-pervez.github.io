@@ -14,7 +14,7 @@
 // Every switch uses new noise.
 // Browsers without view transitions, and visitors who ask for reduced motion, switch instantly.
 
-const SPREAD = 1500 // ms for the ink to cover the page
+const SPREAD = 2200 // ms for the ink to cover the page
 const SCALE = 4 // screen pixels per canvas pixel
 const SOFT = 1.4 // width of the ink's soft outer edge, in canvas pixels
 const RIM = 5 // width of the darker rim along the outer edge, in canvas pixels
