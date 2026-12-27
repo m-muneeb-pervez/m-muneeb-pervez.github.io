@@ -670,7 +670,7 @@ def aio(t, sid):
     # Act 2: the AI Overview moves in and pushes results below the first screen ----------
     s.heading(218, 22, "The answer moves in", 3.45)
     FOLD = 196
-    PX, PW = 222, 152
+    PX, PW = 222, 135  # the two screens share the panel equally
     s.add(f'<g{an(("rise", 3.7, .7))}><rect x="{PX}" y="44" width="{PW}" height="256" rx="9" fill="{t["bg"]}" stroke="{line}" stroke-width="1.7"/>'
           f'<rect x="{PX + 10}" y="54" width="{PW - 20}" height="12" rx="6" fill="{t["panel"]}" stroke="{soft}" stroke-width="1.2"/></g>')
     s.add(f'<defs><clipPath id="{sid}pg"><rect x="{PX + 1}" y="70" width="{PW - 2}" height="229" rx="8"/></clipPath></defs>')
@@ -692,7 +692,7 @@ def aio(t, sid):
     s.add(f'<path d="M{PX - 4},{FOLD} H512" stroke="{acc}" stroke-width="1.6" stroke-dasharray="5 4"'
           f'{an(("grow", 4.4, .9, SOFT), origin="0 50%")}/>')
     # expanded, the AI Overview shows an ad well below the first screen
-    EX, EW = 388, 118
+    EX, EW = PX + PW + 14, PW
     s.add(f'<g{an(("rise", 6.75, .7))}><rect x="{EX}" y="44" width="{EW}" height="256" rx="9" fill="{t["bg"]}" stroke="{line}" stroke-width="1.7"/>'
           f'<rect x="{EX + 9}" y="54" width="{EW - 18}" height="12" rx="6" fill="{t["panel"]}" stroke="{soft}" stroke-width="1.2"/>'
           f'<rect x="{EX + 9}" y="268" width="{EW - 18}" height="20" rx="3" fill="{adc}"/>'
