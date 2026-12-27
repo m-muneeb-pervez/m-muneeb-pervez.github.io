@@ -1109,8 +1109,7 @@ details[open] summary {
 
   .skip,
   .toc,
-  .theme-toggle,
-  #analytics-note {
+  .theme-toggle {
     display: none;
   }
 

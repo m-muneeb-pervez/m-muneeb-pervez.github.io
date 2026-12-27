@@ -12,16 +12,9 @@ const src = import.meta.env.VITE_UMAMI_SRC || 'https://cloud.umami.is/script.js'
 // Hostnames (comma separated) the counter may report from. Copies of the site served from any
 // other host are ignored. Add a custom domain here when the site moves to one.
 const domains = import.meta.env.VITE_UMAMI_DOMAINS || 'm-muneeb-pervez.github.io'
-const note = document.getElementById('analytics-note')
 
 // Events that show a person is using the page. Listed in one place so they are easy to change.
 const INTERACTIONS = ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll']
-
-function say(text) {
-  if (!note) return
-  note.textContent = text
-  note.hidden = false
-}
 
 function isLocal() {
   return /^(localhost|127\.|0\.0\.0\.0|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)|\.local$/.test(location.hostname)
@@ -127,5 +120,4 @@ export function initAnalytics() {
   document.addEventListener('click', onClick)
   document.addEventListener('visibilitychange', () => (document.visibilityState === 'hidden' ? pause() : resume()))
   window.addEventListener('pagehide', pause)
-  say('Visits are counted with Umami, which uses no cookies and does not follow you across sites.')
 }
