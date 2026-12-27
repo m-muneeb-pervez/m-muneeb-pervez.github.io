@@ -1,56 +1,166 @@
-# Muneeb Pervez, personal site
+<div align="center">
 
-Static site built with Vite (vanilla JS, no framework). All content lives in `index.html`.
+<a href="https://m-muneeb-pervez.github.io/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.svg">
+  <img src=".github/readme/banner-light.svg" alt="Muneeb Pervez. Security, privacy, and measurements." width="720">
+</picture>
+</a>
 
-```
+**[Website](https://m-muneeb-pervez.github.io/)** &nbsp;&middot;&nbsp; [CV](https://m-muneeb-pervez.github.io/Muneeb_Pervez_CV.pdf) &nbsp;&middot;&nbsp; [Google Scholar](https://scholar.google.com/citations?user=hbiyx_0AAAAJ) &nbsp;&middot;&nbsp; [LinkedIn](https://www.linkedin.com/in/muneeb-pervez)
+
+<br>
+
+<a href="https://m-muneeb-pervez.github.io/">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/theme-switch-still.webp">
+  <img src=".github/readme/theme-switch.webp" alt="The site switching to dark mode and back: ink spills from the switch and spreads across the page" width="840">
+</picture>
+</a>
+
+<sub>The dark mode switch spills ink across the page.</sub>
+
+</div>
+
+<br>
+
+My personal site. It is one HTML page, some CSS, and a few small scripts, built with [Vite](https://vite.dev) and no framework.
+
+## Things to click
+
+| Try | What happens |
+| :-- | :-- |
+| **The dark mode switch** | Ink spreads from the switch, and the page in its new theme shows just behind the edge. |
+| **My name** | It tears apart, scrambles into symbols, and locks back into place. |
+| **My photo** | It breaks into random symbols that settle back into the picture. |
+| **The M logo** | It glitches while you hover, and a click takes you back to the top. |
+
+Visitors who ask their system for reduced motion get none of these effects.
+
+## The papers, animated
+
+Each paper has a short animation that explains it. Open one to watch it.
+
+<details open>
+<summary><b>[1] More Agents, Same Exposure</b> &middot; ICLR 2027, Main Conference</summary>
+<br>
+
+<a href="https://m-muneeb-pervez.github.io/#pub-1">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/safemas-overview-dark.svg">
+  <img src="public/safemas-overview-light.svg" alt="Animated overview of safeMAS: tools split across a team of LLM agents, one tampered message, same exposure" width="100%">
+</picture>
+</a>
+
+</details>
+
+<details>
+<summary><b>[2] (Mis-)Informed Consent</b> &middot; The ACM Web Conference 2026</summary>
+<br>
+
+<a href="https://m-muneeb-pervez.github.io/#pub-2">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/www-overview-dark.svg">
+  <img src="public/www-overview-light.svg" alt="Animated overview of the Web Conference study: apps ask for too much, people cannot tell, Urdu audio helps" width="100%">
+</picture>
+</a>
+
+</details>
+
+<details>
+<summary><b>[3] Separating Clicks from Baits</b> &middot; AAAI ICWSM 2027</summary>
+<br>
+
+<a href="https://m-muneeb-pervez.github.io/#pub-3">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/icwsm-pipeline-dark.svg">
+  <img src="public/icwsm-pipeline-light.svg" alt="Animated overview of the ICWSM detector: a misleading thumbnail, three signals in one prompt, an LLM's verdict" width="100%">
+</picture>
+</a>
+
+</details>
+
+<details>
+<summary><b>[4] Making Room for the Answer</b> &middot; under review at ACM IMC 2027</summary>
+<br>
+
+<a href="https://m-muneeb-pervez.github.io/#pub-4">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/aio-overview-dark.svg">
+  <img src="public/aio-overview-light.svg" alt="Animated overview of the AI Overviews study: the searches, how the answer pushes results down, who loses space" width="100%">
+</picture>
+</a>
+
+</details>
+
+## Run it
+
+```sh
 npm install
 npm run dev       # local development
 npm run build     # production build in dist/
 npm run preview   # serve dist/ locally
 ```
 
-## Editing
+Every push to `main` builds the site and publishes it to GitHub Pages ([`deploy.yml`](.github/workflows/deploy.yml)). The build uses relative paths, so `dist/` also works on any other static host, at a domain root or a subpath.
 
-- Text: `index.html`. Publications are numbered `[1]` to `[4]` and cited from the text with `<a class="cite" href="#pub-N">`.
-- Styles and colors: `src/style.css` (palette variables are at the top). The site is light by default, and dark mode is a toggle in the side column that remembers the visitor's choice.
-- Photo: put a square image at `public/muneeb.jpg`. It appears in the side column and is used as the link preview image. Without the file, the site simply has no photo.
-- CV: put the PDF at `public/Muneeb_Pervez_CV.pdf`. The CV links in the page appear only when that file exists, so the site never links to a missing file.
+## Where things live
 
-## Analytics (Umami)
+| To change | Go to |
+| :-- | :-- |
+| Any text on the page | [`index.html`](index.html) |
+| Colors, type, and layout | [`src/style.css`](src/style.css), with the palette at the top |
+| The ink, name, and photo effects | [`src/ink.js`](src/ink.js), [`src/name-glitch.js`](src/name-glitch.js), [`src/photo-decode.js`](src/photo-decode.js) |
+| The paper animations | [`figures/build_figures.py`](figures/build_figures.py) |
+| Visit counting | [`src/analytics.js`](src/analytics.js) |
+| The photo | `public/muneeb.jpg`, a square image that is also the link preview |
+| The CV | `public/Muneeb_Pervez_CV.pdf` |
+| The banner above | [`.github/readme/build_banner.py`](.github/readme/build_banner.py) |
+
+Publications are numbered `[1]` to `[4]` and cited from the text with `<a class="cite" href="#pub-N">`. The photo and the CV links appear only when their files exist, so the site never links to a missing file.
+
+<details>
+<summary><b>How the paper animations work</b></summary>
+<br>
+
+The figures are SVGs. Each one exists twice in `public/`, as `NAME-light.svg` and `NAME-dark.svg`, with a transparent background so it sits on the page in either theme. An image cannot read the page's theme, so the page shows one file or the other depending on the dark mode switch.
+
+The animation lives inside the SVG itself (CSS keyframes, plus SMIL for the dots that travel along lines), so the files work as plain `<img>` sources. Every element's resting style is its final state, so a print, an old viewer, or a visitor who asks for reduced motion sees the complete, still figure. `src/main.js` plays a figure again from the start each time it scrolls into view.
+
+To regenerate all eight files:
+
+```sh
+python3 figures/build_figures.py
+```
+
+The script holds the palette (mirroring `src/style.css`), the shared motion style, and one function per figure:
+
+| Figure | Function |
+| :-- | :-- |
+| `safemas-overview` | `safemas()` |
+| `www-overview` | `www()` |
+| `icwsm-pipeline` | `icwsm()` |
+| `aio-overview` | `aio()` |
+
+If a paper's numbers or the site's colors change, edit them there and run the script again. All four are drawn at 720 px wide, with text of at least 14 px. On phones each figure scrolls sideways inside its own box (`.fig-scroll` in `src/style.css`) instead of shrinking, and tapping it opens the full-size image.
+
+</details>
+
+<details>
+<summary><b>How visits are counted</b></summary>
+<br>
 
 Visit counts use [Umami](https://umami.is): no cookies, no tracking across sites, no consent banner.
 
-**Status: off until a website ID is set.** The deploy workflow passes the repository variable `UMAMI_WEBSITE_ID` to the build, so once that variable exists every deployed build counts visits.
+**What counts.** A visit counts only after the visitor scrolls, moves the mouse, touches the screen, or presses a key (the `INTERACTIONS` list in `src/analytics.js`). Browsers that identify as automated are skipped. CV opens, email clicks, and outbound links are recorded as events. Once a visit is counted, `section-view` records each section the visitor reaches, once, and `leave` records the seconds spent on the page.
 
-1. Create a free account at [cloud.umami.is](https://cloud.umami.is) and add a website with the domain `m-muneeb-pervez.github.io`.
-2. Copy the Website ID (a UUID) from the website's settings.
-3. In the GitHub repository, go to Settings, Secrets and variables, Actions, Variables, and add `UMAMI_WEBSITE_ID` with that ID. Then re-run the deploy workflow.
+**Where it runs.** Only in builds that have a website ID, and never on localhost, so `npm run dev` and a plain `npm run build` have it off. The deploy workflow passes the repository variable `UMAMI_WEBSITE_ID` to the build. Counting is locked to the site's hostname, so copies on other hosts report nothing. **If the site moves to a custom domain, add it to `VITE_UMAMI_DOMAINS` (comma separated) or counting stops.**
 
-A build only includes the counter when an ID is present, so `npm run dev` and a plain local `npm run build` have it off. It also never runs on localhost. It skips browsers that identify as automated (a `webdriver` flag or a headless user agent), counts a visit only after the visitor scrolls, moves the mouse, touches the screen, or presses a key (a visitor who leaves without doing any of those is not counted; change the `INTERACTIONS` list in `src/analytics.js` to adjust), and is locked to the site's hostname with Umami's `data-domains` setting, so copies of the site on other hosts report nothing. **If the site moves to a custom domain, add it to `VITE_UMAMI_DOMAINS` (comma separated) or counting stops.** To leave your own browser out of the numbers, open the site, run `localStorage.setItem('umami.disabled', '1')` in the browser console, and repeat in each browser you use. CV opens, email clicks, and outbound links are recorded as events. Once a visit is counted, two more events describe it: `section-view` (with the section name, once per section) and `leave` (with the seconds spent on the page, sent when the visitor leaves or switches away), which also gives Umami a real visit duration.
+**To set it up from scratch.** Add a website with the domain `m-muneeb-pervez.github.io` at [cloud.umami.is](https://cloud.umami.is), copy its Website ID, and save it as `UMAMI_WEBSITE_ID` under Settings, Secrets and variables, Actions, Variables. Then run the deploy workflow again.
 
-- Turn analytics off: delete the `UMAMI_WEBSITE_ID` variable and re-run the deploy workflow.
-- Test a local build with analytics: copy `.env.example` to `.env.production`, set `VITE_UMAMI_WEBSITE_ID`, and run `npm run build`.
-- Self-hosted Umami: also set `VITE_UMAMI_SRC` to your instance's script URL.
+- **Leave your own browser out:** open the site and run `localStorage.setItem('umami.disabled', '1')` in the browser console, in each browser you use.
+- **Turn it off:** delete the `UMAMI_WEBSITE_ID` variable and run the deploy workflow again.
+- **Test it locally:** copy `.env.example` to `.env.production`, set `VITE_UMAMI_WEBSITE_ID`, and run `npm run build`.
+- **Self-host Umami:** also set `VITE_UMAMI_SRC` to your instance's script URL.
 
-## Deploying
-
-The site is published with GitHub Pages at https://m-muneeb-pervez.github.io/. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes `dist/`.
-
-The build uses relative paths, so `dist/` also works on any other static host, at a domain root or a subpath.
-
-## Figures
-
-The paper figures in the Publications section are SVGs. Each one exists twice in `public/`, as `NAME-light.svg` and `NAME-dark.svg`, with a transparent background so it sits on the page in either theme. The page shows one or the other depending on the dark-mode toggle (an image cannot read the page's theme, so two files are needed).
-
-Each figure is a short animation that explains its paper in a few beats and then settles into a gentle loop. The animation lives inside the SVG itself (CSS keyframes, plus SMIL for the dots that travel along lines), so the files still work as plain `<img>` sources. Every element's resting style is its final state, so a print, an old viewer, or a visitor who asks for reduced motion sees the complete, still figure. `src/main.js` plays a figure again from the start each time it scrolls into view.
-
-Run `python3 figures/build_figures.py` to regenerate all eight files. The script holds the palette (mirroring `src/style.css`), the shared motion style, and one function per figure:
-
-- `www-overview.svg`: the Web Conference study (apps ask for too much, people can't tell, Urdu audio helps). Edit `www()`.
-- `icwsm-pipeline.svg`: the ICWSM detector (a misleading thumbnail, three signals in one prompt, an LLM's verdict). Edit `icwsm()`.
-- `safemas-overview.svg`: safeMAS (tools split across a team, one tampered message, same exposure). Edit `safemas()`.
-- `aio-overview.svg`: the AI Overviews study (the searches, how the answer pushes results down, who loses space). Edit `aio()`.
-
-If a paper's numbers change, edit them in its function and run the script again. All four are drawn at 720 px wide, with text of at least 14 px. On phones each figure scrolls sideways inside its own box (`.fig-scroll` in `src/style.css`) instead of shrinking, and tapping it opens the full-size image.
-
-If the site colors change, update the palette in the script and run it again.
+</details>
