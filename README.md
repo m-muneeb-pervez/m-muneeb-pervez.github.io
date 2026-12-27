@@ -112,7 +112,6 @@ Every push to `main` builds the site and publishes it to GitHub Pages ([`deploy.
 | Colors, type, and layout | [`src/style.css`](src/style.css), with the palette at the top |
 | The ink, name, and photo effects | [`src/ink.js`](src/ink.js), [`src/name-glitch.js`](src/name-glitch.js), [`src/photo-decode.js`](src/photo-decode.js) |
 | The paper animations | [`figures/build_figures.py`](figures/build_figures.py) |
-| Visit counting | [`src/analytics.js`](src/analytics.js) |
 | The photo | `public/muneeb.jpg`, a square image that is also the link preview |
 | The CV | `public/Muneeb_Pervez_CV.pdf` |
 | The banner above | [`.github/readme/build_banner.py`](.github/readme/build_banner.py) |
@@ -143,24 +142,5 @@ The script holds the palette (mirroring `src/style.css`), the shared motion styl
 | `aio-overview` | `aio()` |
 
 If a paper's numbers or the site's colors change, edit them there and run the script again. All four are drawn at 720 px wide, with text of at least 14 px. On phones each figure scrolls sideways inside its own box (`.fig-scroll` in `src/style.css`) instead of shrinking, and tapping it opens the full-size image.
-
-</details>
-
-<details>
-<summary><b>How visits are counted</b></summary>
-<br>
-
-Visit counts use [Umami](https://umami.is): no cookies, no tracking across sites, no consent banner.
-
-**What counts.** A visit counts only after the visitor scrolls, moves the mouse, touches the screen, or presses a key (the `INTERACTIONS` list in `src/analytics.js`). Browsers that identify as automated are skipped. CV opens, email clicks, and outbound links are recorded as events. Once a visit is counted, `section-view` records each section the visitor reaches, once, and `leave` records the seconds spent on the page.
-
-**Where it runs.** Only in builds that have a website ID, and never on localhost, so `npm run dev` and a plain `npm run build` have it off. The deploy workflow passes the repository variable `UMAMI_WEBSITE_ID` to the build. Counting is locked to the site's hostname, so copies on other hosts report nothing. **If the site moves to a custom domain, add it to `VITE_UMAMI_DOMAINS` (comma separated) or counting stops.**
-
-**To set it up from scratch.** Add a website with the domain `m-muneeb-pervez.github.io` at [cloud.umami.is](https://cloud.umami.is), copy its Website ID, and save it as `UMAMI_WEBSITE_ID` under Settings, Secrets and variables, Actions, Variables. Then run the deploy workflow again.
-
-- **Leave your own browser out:** open the site and run `localStorage.setItem('umami.disabled', '1')` in the browser console, in each browser you use.
-- **Turn it off:** delete the `UMAMI_WEBSITE_ID` variable and run the deploy workflow again.
-- **Test it locally:** copy `.env.example` to `.env.production`, set `VITE_UMAMI_WEBSITE_ID`, and run `npm run build`.
-- **Self-host Umami:** also set `VITE_UMAMI_SRC` to your instance's script URL.
 
 </details>
