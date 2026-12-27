@@ -21,6 +21,7 @@ const RIM = 5 // width of the darker rim along the outer edge, in canvas pixels
 const EMERGE = 3 // how far behind the ink the new page fades in, in canvas pixels
 const POINTS = 180 // corners of the polygon, one per wedge around the switch
 const KEYFRAMES = 45 // polygons the browser blends between
+const NEAR = (0.75 * POINTS) / (2 * Math.PI) // canvas pixels from the switch within which a point outgrows a wedge
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 let busy = false
@@ -91,16 +92,42 @@ const rgb = (hex) => {
   return [(v >> 16) & 255, (v >> 8) & 255, v & 255]
 }
 
+// How far each corner of the polygon has to go to pass the edge of the screen. Corners stop there:
+// if they jumped further out, the new page would flare past the ink on the way.
+function screenEdge(w, h, ox, oy) {
+  return Float32Array.from({ length: POINTS }, (_, k) => {
+    const a = (k / POINTS) * 2 * Math.PI - Math.PI
+    const [cos, sin] = [Math.cos(a), Math.sin(a)]
+    const toSide = Math.abs(cos) < 1e-6 ? Infinity : (cos > 0 ? w - ox : ox) / Math.abs(cos)
+    const toEnd = Math.abs(sin) < 1e-6 ? Infinity : (sin > 0 ? h - oy : oy) / Math.abs(sin)
+    return Math.max(0, Math.min(toSide, toEnd)) * 1.03 + 4 // enough to clear the screen's corners too
+  })
+}
+
 // For a spill of radius R, how far out from the switch the new page can show at each corner of
 // the polygon: up to the nearest point in the two neighbouring wedges that the ink has not yet
 // fully covered. Each side of the polygon then stays inside the ink.
-function edgeRadii(spill, R, out, scratch) {
+function edgeRadii(spill, R, open, out, scratch) {
   const { reach, dist, wedge } = spill
   scratch.fill(1e9)
   for (let i = 0; i < reach.length; i++) {
-    if (reach[i] > R - SOFT && dist[i] < scratch[wedge[i]]) scratch[wedge[i]] = dist[i]
+    if (reach[i] <= R - SOFT) continue
+    const d = dist[i]
+    const w = wedge[i]
+    if (d < scratch[w]) scratch[w] = d
+    // Close to the switch a point is wider than a wedge, so it blocks its neighbours too.
+    // Otherwise wedges with no point of their own reach too far, and the drop starts as a star.
+    if (d < NEAR) {
+      const span = Math.min(POINTS / 2, Math.ceil(NEAR / Math.max(d, 0.5)))
+      for (let j = 1; j <= span; j++) {
+        const before = (w + POINTS - j) % POINTS
+        const after = (w + j) % POINTS
+        if (d < scratch[before]) scratch[before] = d
+        if (d < scratch[after]) scratch[after] = d
+      }
+    }
   }
-  for (let k = 0; k < POINTS; k++) out[k] = Math.min(scratch[k], scratch[(k + POINTS - 1) % POINTS])
+  for (let k = 0; k < POINTS; k++) out[k] = Math.min(open[k], scratch[k], scratch[(k + POINTS - 1) % POINTS])
   return out
 }
 
@@ -149,16 +176,17 @@ export function inkSwitch(origin, change, inkColour, rimColour) {
   const radiusAt = (t) => 2 + (spill.full - 2) * soakAt(t)
 
   // The polygons the new page shows through, one per keyframe.
+  const open = screenEdge(w, h, ox, oy)
   const scratch = new Float32Array(POINTS)
   const keyRadii = []
   const keyframes = []
   for (let f = 0; f <= KEYFRAMES; f++) {
-    const radii = edgeRadii(spill, radiusAt(f / KEYFRAMES), new Float32Array(POINTS), scratch)
+    const radii = edgeRadii(spill, radiusAt(f / KEYFRAMES), open, new Float32Array(POINTS), scratch)
     keyRadii.push(radii)
     const points = []
     for (let k = 0; k < POINTS; k++) {
       const a = (k / POINTS) * 2 * Math.PI - Math.PI
-      const r = Math.min(radii[k], 4 * (w + h)) * SCALE
+      const r = radii[k] * SCALE
       points.push(`${Math.round(ox * SCALE + r * Math.cos(a))}px ${Math.round(oy * SCALE + r * Math.sin(a))}px`)
     }
     keyframes.push({ clipPath: `polygon(${points.join(',')})` })
